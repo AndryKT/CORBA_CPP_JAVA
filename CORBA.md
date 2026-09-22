@@ -27,12 +27,15 @@ JAVA:
 C++:
     omniidl -bcxx -Ccpp/generer Communication.idl
 
-    g++ \
-    -Icpp/generer \
-    -Icpp/service \
-    cpp/generer/CommunicationSK.cc \
-    cpp/service/CorbaUtils.cpp \
-    cpp/client/ClientCpp.cpp \
-    -o build/ClientCpp \
-    -lomniORB4 \
-    -lomnithread
+   g++ \
+  -Icpp/generer \
+  -Icpp/service \
+  cpp/generer/CommunicationSK.cc \
+  cpp/service/CorbaUtils.cpp \
+  cpp/server/db/Connection.cpp \
+  cpp/server/service/CppServiceImpl.cpp \
+  cpp/server/ServeurCpp.cpp \
+  -o build/ServeurCpp \
+  -lomniORB4 \
+  -lomnithread \
+  -lmysqlcppconn
