@@ -1,0 +1,1 @@
+sudo apt install omniorb omniorb-nameserver libomniorb4-dev omniidl g++

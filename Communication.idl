@@ -1,0 +1,13 @@
+module Communication {
+
+    interface CppService {
+        string messageFromJava(in string message);
+    };
+
+    interface JavaService {
+        string messageFromCpp(in string message);
+        void setCppService(in CppService service);
+        void ecrireObjet(String chemin, Object objet)
+    };
+
+};
