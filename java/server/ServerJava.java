@@ -10,13 +10,12 @@ import org.omg.PortableServer.POAHelper;
 import org.omg.CosNaming.NamingContextExt;
 import org.omg.CosNaming.NamingContextExtHelper;
 
-import server.service.JavaServiceImpl;
-import server.service.CorbaService;
+import server.service.*;
+
 
 public class ServerJava {
 
     public static void main(String[] args) {
-
         CorbaService corbaService = new CorbaService();
 
         try {

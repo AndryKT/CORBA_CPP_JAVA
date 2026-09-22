@@ -10,7 +10,6 @@ import org.omg.PortableServer.POAHelper;
 import org.omg.CosNaming.NamingContextExt;
 import org.omg.CosNaming.NamingContextExtHelper;
 
-import server.service.JavaServiceImpl;
 
 public class CorbaService {
 
@@ -32,8 +31,6 @@ public class CorbaService {
         return rootPOA;
     }
 
-
-    
     // Création du service CORBA
     public static JavaService creerService(POA rootPOA)
             throws Exception {
@@ -50,8 +47,6 @@ public class CorbaService {
         return javaService;
     }
 
-
-    
     // Enregistrement dans le Naming Service
     public static void enregistrerService(ORB orb, JavaService javaService)throws Exception {
         // Récupération de la référence du Naming Service

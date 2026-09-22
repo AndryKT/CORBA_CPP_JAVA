@@ -18,6 +18,6 @@ java -cp "$(cat classpath.txt)" \
     -d java/generer \
     Communication.idl
 
-javac -cp "$(cat classpath.txt)" -d build/java java/generer/Communication/*.java java/server/service/JavaServiceImpl.java
+javac -cp "$(cat classpath.txt)" -d build/java java/generer/Communication/*.java java/server/service/*.java
 javac -cp "$(cat classpath.txt):build/java" -d build/java java/server/ServerJava.java
 java -cp "$(cat classpath.txt):build/java" server.ServerJava -ORBInitRef NameService=corbaloc::localhost:2809/NameService
