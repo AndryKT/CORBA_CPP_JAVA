@@ -1,1 +1,3 @@
+sudo apt update
 sudo apt install omniorb omniorb-nameserver libomniorb4-dev omniidl g++
+sudo apt install libmysqlcppconn-dev
