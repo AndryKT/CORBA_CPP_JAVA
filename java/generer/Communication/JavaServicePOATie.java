@@ -6,7 +6,7 @@ import org.omg.PortableServer.POA;
  * Generated from IDL interface "JavaService".
  *
  * @author JacORB IDL compiler V 3.9
- * @version generated at 22 sept. 2026, 20:49:48
+ * @version generated at 22 sept. 2026, 21:08:44
  */
 
 public class JavaServicePOATie
@@ -57,14 +57,14 @@ public class JavaServicePOATie
 		return _delegate.messageFromCpp(message);
 	}
 
-	public void ecrireObjet(org.omg.CORBA.Object objet)
-	{
-_delegate.ecrireObjet(objet);
-	}
-
 	public void setCppService(Communication.CppService service)
 	{
 _delegate.setCppService(service);
+	}
+
+	public void ecrireObjet(java.lang.String objet)
+	{
+_delegate.ecrireObjet(objet);
 	}
 
 }

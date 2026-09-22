@@ -5,7 +5,7 @@ package Communication;
  * Generated from IDL interface "JavaService".
  *
  * @author JacORB IDL compiler V 3.9
- * @version generated at 22 sept. 2026, 20:49:48
+ * @version generated at 22 sept. 2026, 21:08:44
  */
 
 public abstract class JavaServicePOA
@@ -16,8 +16,8 @@ public abstract class JavaServicePOA
 	static
 	{
 		m_opsHash.put ( "messageFromCpp", Integer.valueOf(0));
-		m_opsHash.put ( "ecrireObjet", Integer.valueOf(1));
-		m_opsHash.put ( "setCppService", Integer.valueOf(2));
+		m_opsHash.put ( "setCppService", Integer.valueOf(1));
+		m_opsHash.put ( "ecrireObjet", Integer.valueOf(2));
 	}
 	private String[] ids = {"IDL:Communication/JavaService:1.0"};
 	public Communication.JavaService _this()
@@ -47,22 +47,22 @@ public abstract class JavaServicePOA
 			{
 				java.lang.String _arg0=_input.read_string();
 				_out = handler.createReply();
-				java.lang.String tmpResult3 = messageFromCpp(_arg0);
-_out.write_string( tmpResult3 );
+				java.lang.String tmpResult4 = messageFromCpp(_arg0);
+_out.write_string( tmpResult4 );
 				break;
 			}
-			case 1: // ecrireObjet
-			{
-				org.omg.CORBA.Object _arg0=_input.read_Object();
-				_out = handler.createReply();
-				ecrireObjet(_arg0);
-				break;
-			}
-			case 2: // setCppService
+			case 1: // setCppService
 			{
 				Communication.CppService _arg0=Communication.CppServiceHelper.read(_input);
 				_out = handler.createReply();
 				setCppService(_arg0);
+				break;
+			}
+			case 2: // ecrireObjet
+			{
+				java.lang.String _arg0=_input.read_string();
+				_out = handler.createReply();
+				ecrireObjet(_arg0);
 				break;
 			}
 		}

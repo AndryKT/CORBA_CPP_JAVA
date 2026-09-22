@@ -27,23 +27,43 @@ public class JavaServiceImpl extends JavaServicePOA {
         System.out.println( "Référence du service C++ reçue.");
     }
 
-    @Override
-    public void ecrireObjet(Object objet) throws IOException {
-        String chemin = "../db/voiture.txt";
-        Field[] champs = objet.getClass().getDeclaredFields();
-        StringBuilder contenu = new StringBuilder();
+    // @Override
+    // public void ecrireObjet(Object objet) throws IOException {
+    //     String chemin = "../db/voiture.txt";
+    //     Field[] champs = objet.getClass().getDeclaredFields();
+    //     StringBuilder contenu = new StringBuilder();
 
-        for (int i = 0; i < champs.length; i++) {
-            champs[i].setAccessible(true);
-            try {
-                contenu.append(champs[i].get(objet));
-                if (i < champs.length - 1) {
-                    contenu.append(";");
-                }
-            } catch (IllegalAccessException e) {
-                e.printStackTrace();
-            }
+    //     for (int i = 0; i < champs.length; i++) {
+    //         champs[i].setAccessible(true);
+    //         try {
+    //             contenu.append(champs[i].get(objet));
+    //             if (i < champs.length - 1) {
+    //                 contenu.append(";");
+    //             }
+    //         } catch (IllegalAccessException e) {
+    //             e.printStackTrace();
+    //         }
+    //     }
+    //     Files.writeString(Path.of(chemin), contenu.toString());
+    // }
+
+    @Override
+    public void ecrireObjet(String objet) {
+    
+        String chemin = "../db/voiture.txt";
+    
+        try {
+            Files.writeString(
+                Path.of(chemin),
+                objet
+            );
+    
+            System.out.println("Voiture enregistrée.");
+    
+        } catch (IOException e) {
+            System.err.println(
+                "Erreur lors de l'écriture : " + e.getMessage()
+            );
         }
-        Files.writeString(Path.of(chemin), contenu.toString());
     }
 }
