@@ -11,13 +11,28 @@ L'annuaire (omniNames). C'est un programme qui garde la liste « le serveur A es
 
 
 ETAPES:
-mvn dependency:build-classpath -Dmdep.outputFile=classpath.txt
+JAVA:
+    mvn dependency:build-classpath -Dmdep.outputFile=classpath.txt
 
-java -cp "$(cat classpath.txt)" \
-    org.jacorb.idl.parser \
-    -d java/generer \
-    Communication.idl
+    java -cp "$(cat classpath.txt)" \
+        org.jacorb.idl.parser \
+        -d java/generer \
+        Communication.idl
 
-javac -cp "$(cat classpath.txt)" -d build/java java/generer/Communication/*.java java/server/service/*.java
-javac -cp "$(cat classpath.txt):build/java" -d build/java java/server/ServerJava.java
-java -cp "$(cat classpath.txt):build/java" server.ServerJava -ORBInitRef NameService=corbaloc::localhost:2809/NameService
+    javac -cp "$(cat classpath.txt)" -d build/java java/generer/Communication/*.java java/server/service/*.java
+    javac -cp "$(cat classpath.txt):build/java" -d build/java java/server/ServerJava.java
+    java -cp "$(cat classpath.txt):build/java" server.ServerJava -ORBInitRef NameService=corbaloc::localhost:2809/NameService
+
+
+C++:
+    omniidl -bcxx -Ccpp/generer Communication.idl
+
+    g++ \
+    -Icpp/generer \
+    -Icpp/service \
+    cpp/generer/CommunicationSK.cc \
+    cpp/service/CorbaUtils.cpp \
+    cpp/client/ClientCpp.cpp \
+    -o build/ClientCpp \
+    -lomniORB4 \
+    -lomnithread

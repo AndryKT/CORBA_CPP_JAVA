@@ -49,17 +49,17 @@ public class JavaServiceImpl extends JavaServicePOA {
 
     @Override
     public void ecrireObjet(String objet) {
-    
-        String chemin = "../db/voiture.txt";
-    
+
+        String chemin = "/home/andry/Documents/S5/MrTahina/ArchitectureLogicielle/CORBA/GITHUB/CORBA_CPP_JAVA/java/server/db/voiture.txt";
+
         try {
             Files.writeString(
                 Path.of(chemin),
                 objet
             );
-    
+
             System.out.println("Voiture enregistrée.");
-    
+
         } catch (IOException e) {
             System.err.println(
                 "Erreur lors de l'écriture : " + e.getMessage()

@@ -4,17 +4,16 @@
 
 sql::Connection* connecterMySQL()
 {
-    sql::mysql::MySQL_Driver* driver =
-        sql::mysql::get_mysql_driver_instance();
+    sql::mysql::MySQL_Driver* driver = sql::mysql::get_mysql_driver_instance();
 
     sql::Connection* connexion =
         driver->connect(
-            "tcp://127.0.0.1:3306",
+            "localhost",
             "root",
-            "mot_de_passe"
+            ""
         );
 
-    connexion->setSchema("ma_base");
+    connexion->setSchema("voiture_ORBA_cpp");
 
     std::cout << "Connexion à MySQL réussie." << std::endl;
 

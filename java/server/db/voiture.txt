@@ -1,0 +1,1 @@
+Toyota;Corolla;2022;Noire;85000000
