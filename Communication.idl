@@ -7,7 +7,7 @@ module Communication {
     interface JavaService {
         string messageFromCpp(in string message);
         void setCppService(in CppService service);
-        void ecrireObjet(String chemin, Object objet)
+        void ecrireObjet(in Object objet);
     };
 
 };

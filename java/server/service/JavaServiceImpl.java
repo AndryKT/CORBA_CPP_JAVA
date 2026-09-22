@@ -23,37 +23,27 @@ public class JavaServiceImpl extends JavaServicePOA {
 
     @Override
     public void setCppService(CppService service) {
-
         this.cppService = service;
-
-        System.out.println(
-                "Référence du service C++ reçue."
-        );
+        System.out.println( "Référence du service C++ reçue.");
     }
 
     @Override
-    public void ecrireObjet(String chemin, Object objet) throws IOException {
-
+    public void ecrireObjet(Object objet) throws IOException {
+        String chemin = "../db/voiture.txt";
         Field[] champs = objet.getClass().getDeclaredFields();
-
         StringBuilder contenu = new StringBuilder();
 
         for (int i = 0; i < champs.length; i++) {
-
             champs[i].setAccessible(true);
-
             try {
                 contenu.append(champs[i].get(objet));
-
                 if (i < champs.length - 1) {
                     contenu.append(";");
                 }
-
             } catch (IllegalAccessException e) {
                 e.printStackTrace();
             }
         }
-
         Files.writeString(Path.of(chemin), contenu.toString());
     }
 }
