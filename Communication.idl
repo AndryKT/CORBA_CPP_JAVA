@@ -1,12 +1,20 @@
 module Communication {
+
     struct Voiture {
-        string nom;
-        long date;
+        long id;
+        string marque;
+        string modele;
+        long annee;
+        string couleur;
         double prix;
-    }; 
+    };
+
+    // Définition de la séquence (tableau dynamique) de voitures
+    typedef sequence<Voiture> ListeVoitures;
 
     interface CppService {
         string messageFromJava(in string message);
+        void insererListeVoiture(in ListeVoitures listeVoiture);
     };
 
     interface JavaService {

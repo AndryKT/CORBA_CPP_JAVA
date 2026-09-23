@@ -28,6 +28,7 @@ namespace CorbaUtilsServer {
         PortableServer::Servant servant,
         const char* serviceName
     );
+    
 
 } // namespace CorbaUtilsServer
 

@@ -5,7 +5,7 @@ package Communication;
  * Generated from IDL struct "Voiture".
  *
  * @author JacORB IDL compiler V 3.9
- * @version generated at 23 sept. 2026, 08:27:51
+ * @version generated at 23 sept. 2026, 20:12:38
  */
 
 public abstract class VoitureHelper
@@ -19,7 +19,7 @@ public abstract class VoitureHelper
 			{
 				if (_type == null)
 				{
-					_type = org.omg.CORBA.ORB.init().create_struct_tc(Communication.VoitureHelper.id(),"Voiture",new org.omg.CORBA.StructMember[]{new org.omg.CORBA.StructMember("nom", org.omg.CORBA.ORB.init().create_string_tc(0), null),new org.omg.CORBA.StructMember("date", org.omg.CORBA.ORB.init().get_primitive_tc(org.omg.CORBA.TCKind.from_int(3)), null),new org.omg.CORBA.StructMember("prix", org.omg.CORBA.ORB.init().get_primitive_tc(org.omg.CORBA.TCKind.from_int(7)), null)});
+					_type = org.omg.CORBA.ORB.init().create_struct_tc(Communication.VoitureHelper.id(),"Voiture",new org.omg.CORBA.StructMember[]{new org.omg.CORBA.StructMember("id", org.omg.CORBA.ORB.init().get_primitive_tc(org.omg.CORBA.TCKind.from_int(3)), null),new org.omg.CORBA.StructMember("marque", org.omg.CORBA.ORB.init().create_string_tc(0), null),new org.omg.CORBA.StructMember("modele", org.omg.CORBA.ORB.init().create_string_tc(0), null),new org.omg.CORBA.StructMember("annee", org.omg.CORBA.ORB.init().get_primitive_tc(org.omg.CORBA.TCKind.from_int(3)), null),new org.omg.CORBA.StructMember("couleur", org.omg.CORBA.ORB.init().create_string_tc(0), null),new org.omg.CORBA.StructMember("prix", org.omg.CORBA.ORB.init().get_primitive_tc(org.omg.CORBA.TCKind.from_int(7)), null)});
 				}
 			}
 		}
@@ -59,16 +59,24 @@ public abstract class VoitureHelper
 	public static Communication.Voiture read (final org.omg.CORBA.portable.InputStream in)
 	{
 		Communication.Voiture result = new Communication.Voiture();
-		result.nom=in.read_string();
-		result.date=in.read_long();
+		result.id=in.read_long();
+		result.marque=in.read_string();
+		result.modele=in.read_string();
+		result.annee=in.read_long();
+		result.couleur=in.read_string();
 		result.prix=in.read_double();
 		return result;
 	}
 	public static void write (final org.omg.CORBA.portable.OutputStream out, final Communication.Voiture s)
 	{
-		java.lang.String tmpResult0 = s.nom;
+		out.write_long(s.id);
+		java.lang.String tmpResult0 = s.marque;
 out.write_string( tmpResult0 );
-		out.write_long(s.date);
+		java.lang.String tmpResult1 = s.modele;
+out.write_string( tmpResult1 );
+		out.write_long(s.annee);
+		java.lang.String tmpResult2 = s.couleur;
+out.write_string( tmpResult2 );
 		out.write_double(s.prix);
 	}
 }

@@ -5,7 +5,7 @@ package Communication;
  * Generated from IDL interface "CppService".
  *
  * @author JacORB IDL compiler V 3.9
- * @version generated at 23 sept. 2026, 08:27:51
+ * @version generated at 23 sept. 2026, 20:12:38
  */
 
 public abstract class CppServicePOA
@@ -16,6 +16,7 @@ public abstract class CppServicePOA
 	static
 	{
 		m_opsHash.put ( "messageFromJava", Integer.valueOf(0));
+		m_opsHash.put ( "insererListeVoiture", Integer.valueOf(1));
 	}
 	private String[] ids = {"IDL:Communication/CppService:1.0"};
 	public Communication.CppService _this()
@@ -45,8 +46,15 @@ public abstract class CppServicePOA
 			{
 				java.lang.String _arg0=_input.read_string();
 				_out = handler.createReply();
-				java.lang.String tmpResult2 = messageFromJava(_arg0);
-_out.write_string( tmpResult2 );
+				java.lang.String tmpResult4 = messageFromJava(_arg0);
+_out.write_string( tmpResult4 );
+				break;
+			}
+			case 1: // insererListeVoiture
+			{
+				Communication.Voiture[] _arg0=Communication.ListeVoituresHelper.read(_input);
+				_out = handler.createReply();
+				insererListeVoiture(_arg0);
 				break;
 			}
 		}

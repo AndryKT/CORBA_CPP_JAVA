@@ -1,5 +1,12 @@
 #include "CorbaUtilsServer.hh"
 #include <stdexcept>
+// #include "Connection.hh"
+#include <iostream>
+#include <memory>
+#include <cppconn/prepared_statement.h>
+#include <cppconn/exception.h>
+
+#include "Communication.hh" 
 
 namespace CorbaUtilsServer {
 
@@ -56,5 +63,6 @@ Communication::CppService_var registerService(
 
     return cppService;
 }
+
 
 } // namespace CorbaUtilsServer

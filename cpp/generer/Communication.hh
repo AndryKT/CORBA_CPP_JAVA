@@ -60,9 +60,15 @@ _CORBA_MODULE_BEG
     typedef _CORBA_ConstrType_Variable_Var<Voiture> _var_type;
 
     
-    ::CORBA::String_member nom;
+    ::CORBA::Long id;
 
-    ::CORBA::Long date;
+    ::CORBA::String_member marque;
+
+    ::CORBA::String_member modele;
+
+    ::CORBA::Long annee;
+
+    ::CORBA::String_member couleur;
 
     ::CORBA::Double prix;
 
@@ -75,6 +81,118 @@ _CORBA_MODULE_BEG
   typedef Voiture::_var_type Voiture_var;
 
   typedef _CORBA_ConstrType_Variable_OUT_arg< Voiture,Voiture_var > Voiture_out;
+
+  class ListeVoitures_var;
+
+  class ListeVoitures : public _CORBA_Unbounded_Sequence< Voiture >  {
+  public:
+    typedef ListeVoitures_var _var_type;
+    inline ListeVoitures() {}
+    inline ListeVoitures(const ListeVoitures& _s)
+      : _CORBA_Unbounded_Sequence< Voiture > (_s) {}
+
+    inline ListeVoitures(_CORBA_ULong _max)
+      : _CORBA_Unbounded_Sequence< Voiture > (_max) {}
+    inline ListeVoitures(_CORBA_ULong _max, _CORBA_ULong _len, Voiture* _val, _CORBA_Boolean _rel=0)
+      : _CORBA_Unbounded_Sequence< Voiture > (_max, _len, _val, _rel) {}
+
+  
+
+    inline ListeVoitures& operator = (const ListeVoitures& _s) {
+      _CORBA_Unbounded_Sequence< Voiture > ::operator=(_s);
+      return *this;
+    }
+  };
+
+  class ListeVoitures_out;
+
+  class ListeVoitures_var {
+  public:
+    inline ListeVoitures_var() : _pd_seq(0) {}
+    inline ListeVoitures_var(ListeVoitures* _s) : _pd_seq(_s) {}
+    inline ListeVoitures_var(const ListeVoitures_var& _s) {
+      if (_s._pd_seq)  _pd_seq = new ListeVoitures(*_s._pd_seq);
+      else             _pd_seq = 0;
+    }
+    inline ~ListeVoitures_var() { if (_pd_seq)  delete _pd_seq; }
+      
+    inline ListeVoitures_var& operator = (ListeVoitures* _s) {
+      if (_pd_seq)  delete _pd_seq;
+      _pd_seq = _s;
+      return *this;
+    }
+    inline ListeVoitures_var& operator = (const ListeVoitures_var& _s) {
+      if (&_s != this) {
+        if (_s._pd_seq) {
+          if (!_pd_seq)  _pd_seq = new ListeVoitures;
+          *_pd_seq = *_s._pd_seq;
+        }
+        else if (_pd_seq) {
+          delete _pd_seq;
+          _pd_seq = 0;
+        }
+      }
+      return *this;
+    }
+    inline Voiture& operator [] (_CORBA_ULong _s) {
+      return (*_pd_seq)[_s];
+    }
+
+  
+
+    inline ListeVoitures* operator -> () { return _pd_seq; }
+    inline const ListeVoitures* operator -> () const { return _pd_seq; }
+#if defined(__GNUG__)
+    inline operator ListeVoitures& () const { return *_pd_seq; }
+#else
+    inline operator const ListeVoitures& () const { return *_pd_seq; }
+    inline operator ListeVoitures& () { return *_pd_seq; }
+#endif
+      
+    inline const ListeVoitures& in() const { return *_pd_seq; }
+    inline ListeVoitures&       inout()    { return *_pd_seq; }
+    inline ListeVoitures*&      out() {
+      if (_pd_seq) { delete _pd_seq; _pd_seq = 0; }
+      return _pd_seq;
+    }
+    inline ListeVoitures* _retn() { ListeVoitures* tmp = _pd_seq; _pd_seq = 0; return tmp; }
+      
+    friend class ListeVoitures_out;
+    
+  private:
+    ListeVoitures* _pd_seq;
+  };
+
+  class ListeVoitures_out {
+  public:
+    inline ListeVoitures_out(ListeVoitures*& _s) : _data(_s) { _data = 0; }
+    inline ListeVoitures_out(ListeVoitures_var& _s)
+      : _data(_s._pd_seq) { _s = (ListeVoitures*) 0; }
+    inline ListeVoitures_out(const ListeVoitures_out& _s) : _data(_s._data) {}
+    inline ListeVoitures_out& operator = (const ListeVoitures_out& _s) {
+      _data = _s._data;
+      return *this;
+    }
+    inline ListeVoitures_out& operator = (ListeVoitures* _s) {
+      _data = _s;
+      return *this;
+    }
+    inline operator ListeVoitures*&()  { return _data; }
+    inline ListeVoitures*& ptr()       { return _data; }
+    inline ListeVoitures* operator->() { return _data; }
+
+    inline Voiture& operator [] (_CORBA_ULong _i) {
+      return (*_data)[_i];
+    }
+
+  
+
+    ListeVoitures*& _data;
+
+  private:
+    ListeVoitures_out();
+    ListeVoitures_out& operator=(const ListeVoitures_var&);
+  };
 
 #ifndef __Communication_mCppService__
 #define __Communication_mCppService__
@@ -145,6 +263,7 @@ _CORBA_MODULE_BEG
   public:
     // IDL operations
     char* messageFromJava(const char* message);
+    void insererListeVoiture(const ::Communication::ListeVoitures& listeVoiture);
 
     // Constructors
     inline _objref_CppService()  { _PR_setobj(0); }  // nil
@@ -180,6 +299,7 @@ _CORBA_MODULE_BEG
     virtual ~_impl_CppService();
 
     virtual char* messageFromJava(const char* message) = 0;
+    virtual void insererListeVoiture(const ::Communication::ListeVoitures& listeVoiture) = 0;
     
   public:  // Really protected, workaround for xlC
     virtual _CORBA_Boolean _dispatch(omniCallHandle&);

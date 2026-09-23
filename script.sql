@@ -22,3 +22,6 @@ INSERT INTO voiture (marque, modele, annee, couleur, prix) VALUES
 ('Ford', 'Fiesta', 2018, 'Bleu', 11500.00),
 ('Mercedes-Benz', 'Classe A', 2021, 'Argent', 29500.00),
 ('Tesla', 'Model 3', 2023, 'Blanc', 39990.00);
+
+ALTER TABLE voiture
+MODIFY prix DECIMAL(15,2) NOT NULL;

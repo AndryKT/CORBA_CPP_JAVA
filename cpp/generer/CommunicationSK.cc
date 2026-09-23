@@ -17,8 +17,11 @@ OMNI_MAYBE_UNUSED static const char* _0RL_library_version = omniORB_4_3;
 void
 Communication::Voiture::operator>>= (cdrStream &_n) const
 {
-  _n.marshalString(nom,0);
-  date >>= _n;
+  id >>= _n;
+  _n.marshalString(marque,0);
+  _n.marshalString(modele,0);
+  annee >>= _n;
+  _n.marshalString(couleur,0);
   prix >>= _n;
 
 }
@@ -26,8 +29,11 @@ Communication::Voiture::operator>>= (cdrStream &_n) const
 void
 Communication::Voiture::operator<<= (cdrStream &_n)
 {
-  nom = _n.unmarshalString(0);
-  (::CORBA::Long&)date <<= _n;
+  (::CORBA::Long&)id <<= _n;
+  marque = _n.unmarshalString(0);
+  modele = _n.unmarshalString(0);
+  (::CORBA::Long&)annee <<= _n;
+  couleur = _n.unmarshalString(0);
   (::CORBA::Double&)prix <<= _n;
 
 }
@@ -216,6 +222,73 @@ char* Communication::_objref_CppService::messageFromJava(const char* message)
 
 }
 
+
+//
+// Code for Communication::CppService::insererListeVoiture
+
+// Proxy call descriptor class. Mangled signature:
+//  void_i_cCommunication_mListeVoitures
+class _0RL_cd_bb0929a497ca59d5_20000000
+  : public omniCallDescriptor
+{
+public:
+  inline _0RL_cd_bb0929a497ca59d5_20000000(LocalCallFn lcfn, const char* op_, size_t oplen, _CORBA_Boolean upcall=0)
+    : omniCallDescriptor(lcfn, op_, oplen, 0, _user_exns, 0, upcall)
+  {
+    
+  }
+  
+  void marshalArguments(cdrStream&);
+  void unmarshalArguments(cdrStream&);
+
+    
+  
+  static const char* const _user_exns[];
+
+  Communication::ListeVoitures_var arg_0_;
+  const Communication::ListeVoitures* arg_0;
+};
+
+void _0RL_cd_bb0929a497ca59d5_20000000::marshalArguments(cdrStream& _n)
+{
+  (const Communication::ListeVoitures&) *arg_0 >>= _n;
+
+}
+
+void _0RL_cd_bb0929a497ca59d5_20000000::unmarshalArguments(cdrStream& _n)
+{
+  arg_0_ = new Communication::ListeVoitures;
+  (Communication::ListeVoitures&)arg_0_ <<= _n;
+  arg_0 = &arg_0_.in();
+
+}
+
+const char* const _0RL_cd_bb0929a497ca59d5_20000000::_user_exns[] = {
+  0
+};
+
+// Local call call-back function.
+static void
+_0RL_lcfn_bb0929a497ca59d5_30000000(omniCallDescriptor* cd, omniServant* svnt)
+{
+  _0RL_cd_bb0929a497ca59d5_20000000* tcd = (_0RL_cd_bb0929a497ca59d5_20000000*)cd;
+  Communication::_impl_CppService* impl = (Communication::_impl_CppService*) svnt->_ptrToInterface(Communication::CppService::_PD_repoId);
+  impl->insererListeVoiture(*tcd->arg_0);
+
+
+}
+
+void Communication::_objref_CppService::insererListeVoiture(const ::Communication::ListeVoitures& listeVoiture)
+{
+  _0RL_cd_bb0929a497ca59d5_20000000 _call_desc(_0RL_lcfn_bb0929a497ca59d5_30000000, "insererListeVoiture", 20);
+  _call_desc.arg_0 = &(::Communication::ListeVoitures&) listeVoiture;
+
+  _invoke(_call_desc);
+
+
+
+}
+
 Communication::_pof_CppService::~_pof_CppService() {}
 
 
@@ -248,6 +321,14 @@ Communication::_impl_CppService::_dispatch(omniCallHandle& _handle)
   if (omni::strMatch(op, "messageFromJava")) {
 
     _0RL_cd_bb0929a497ca59d5_00000000 _call_desc(_0RL_lcfn_bb0929a497ca59d5_10000000, "messageFromJava", 16, 1);
+    
+    _handle.upcall(this,_call_desc);
+    return 1;
+  }
+
+  if (omni::strMatch(op, "insererListeVoiture")) {
+
+    _0RL_cd_bb0929a497ca59d5_20000000 _call_desc(_0RL_lcfn_bb0929a497ca59d5_30000000, "insererListeVoiture", 20, 1);
     
     _handle.upcall(this,_call_desc);
     return 1;
@@ -389,7 +470,7 @@ Communication::_objref_JavaService::_ptrToObjRef(const char* id)
 
 // Local call call-back function.
 static void
-_0RL_lcfn_bb0929a497ca59d5_20000000(omniCallDescriptor* cd, omniServant* svnt)
+_0RL_lcfn_bb0929a497ca59d5_40000000(omniCallDescriptor* cd, omniServant* svnt)
 {
   _0RL_cd_bb0929a497ca59d5_00000000* tcd = (_0RL_cd_bb0929a497ca59d5_00000000*)cd;
   Communication::_impl_JavaService* impl = (Communication::_impl_JavaService*) svnt->_ptrToInterface(Communication::JavaService::_PD_repoId);
@@ -400,7 +481,7 @@ _0RL_lcfn_bb0929a497ca59d5_20000000(omniCallDescriptor* cd, omniServant* svnt)
 
 char* Communication::_objref_JavaService::messageFromCpp(const char* message)
 {
-  _0RL_cd_bb0929a497ca59d5_00000000 _call_desc(_0RL_lcfn_bb0929a497ca59d5_20000000, "messageFromCpp", 15);
+  _0RL_cd_bb0929a497ca59d5_00000000 _call_desc(_0RL_lcfn_bb0929a497ca59d5_40000000, "messageFromCpp", 15);
   _call_desc.arg_0 = message;
 
   _invoke(_call_desc);
@@ -415,72 +496,6 @@ char* Communication::_objref_JavaService::messageFromCpp(const char* message)
 
 // Proxy call descriptor class. Mangled signature:
 //  void_i_cCommunication_mCppService
-class _0RL_cd_bb0929a497ca59d5_30000000
-  : public omniCallDescriptor
-{
-public:
-  inline _0RL_cd_bb0929a497ca59d5_30000000(LocalCallFn lcfn, const char* op_, size_t oplen, _CORBA_Boolean upcall=0)
-    : omniCallDescriptor(lcfn, op_, oplen, 0, _user_exns, 0, upcall)
-  {
-    
-  }
-  
-  void marshalArguments(cdrStream&);
-  void unmarshalArguments(cdrStream&);
-
-    
-  
-  static const char* const _user_exns[];
-
-  Communication::CppService_var arg_0_;
-  Communication::CppService_ptr arg_0;
-};
-
-void _0RL_cd_bb0929a497ca59d5_30000000::marshalArguments(cdrStream& _n)
-{
-  Communication::CppService::_marshalObjRef(arg_0,_n);
-
-}
-
-void _0RL_cd_bb0929a497ca59d5_30000000::unmarshalArguments(cdrStream& _n)
-{
-  arg_0_ = Communication::CppService::_unmarshalObjRef(_n);
-  arg_0 = arg_0_.in();
-
-}
-
-const char* const _0RL_cd_bb0929a497ca59d5_30000000::_user_exns[] = {
-  0
-};
-
-// Local call call-back function.
-static void
-_0RL_lcfn_bb0929a497ca59d5_40000000(omniCallDescriptor* cd, omniServant* svnt)
-{
-  _0RL_cd_bb0929a497ca59d5_30000000* tcd = (_0RL_cd_bb0929a497ca59d5_30000000*)cd;
-  Communication::_impl_JavaService* impl = (Communication::_impl_JavaService*) svnt->_ptrToInterface(Communication::JavaService::_PD_repoId);
-  impl->setCppService(tcd->arg_0);
-
-
-}
-
-void Communication::_objref_JavaService::setCppService(::Communication::CppService_ptr service)
-{
-  _0RL_cd_bb0929a497ca59d5_30000000 _call_desc(_0RL_lcfn_bb0929a497ca59d5_40000000, "setCppService", 14);
-  _call_desc.arg_0 = service;
-
-  _invoke(_call_desc);
-
-
-
-}
-
-
-//
-// Code for Communication::JavaService::ecrireObjet
-
-// Proxy call descriptor class. Mangled signature:
-//  void_i_cstring
 class _0RL_cd_bb0929a497ca59d5_50000000
   : public omniCallDescriptor
 {
@@ -498,19 +513,19 @@ public:
   
   static const char* const _user_exns[];
 
-  ::CORBA::String_var arg_0_;
-  const char* arg_0;
+  Communication::CppService_var arg_0_;
+  Communication::CppService_ptr arg_0;
 };
 
 void _0RL_cd_bb0929a497ca59d5_50000000::marshalArguments(cdrStream& _n)
 {
-  _n.marshalString(arg_0,0);
+  Communication::CppService::_marshalObjRef(arg_0,_n);
 
 }
 
 void _0RL_cd_bb0929a497ca59d5_50000000::unmarshalArguments(cdrStream& _n)
 {
-  arg_0_ = _n.unmarshalString(0);
+  arg_0_ = Communication::CppService::_unmarshalObjRef(_n);
   arg_0 = arg_0_.in();
 
 }
@@ -525,6 +540,72 @@ _0RL_lcfn_bb0929a497ca59d5_60000000(omniCallDescriptor* cd, omniServant* svnt)
 {
   _0RL_cd_bb0929a497ca59d5_50000000* tcd = (_0RL_cd_bb0929a497ca59d5_50000000*)cd;
   Communication::_impl_JavaService* impl = (Communication::_impl_JavaService*) svnt->_ptrToInterface(Communication::JavaService::_PD_repoId);
+  impl->setCppService(tcd->arg_0);
+
+
+}
+
+void Communication::_objref_JavaService::setCppService(::Communication::CppService_ptr service)
+{
+  _0RL_cd_bb0929a497ca59d5_50000000 _call_desc(_0RL_lcfn_bb0929a497ca59d5_60000000, "setCppService", 14);
+  _call_desc.arg_0 = service;
+
+  _invoke(_call_desc);
+
+
+
+}
+
+
+//
+// Code for Communication::JavaService::ecrireObjet
+
+// Proxy call descriptor class. Mangled signature:
+//  void_i_cstring
+class _0RL_cd_bb0929a497ca59d5_70000000
+  : public omniCallDescriptor
+{
+public:
+  inline _0RL_cd_bb0929a497ca59d5_70000000(LocalCallFn lcfn, const char* op_, size_t oplen, _CORBA_Boolean upcall=0)
+    : omniCallDescriptor(lcfn, op_, oplen, 0, _user_exns, 0, upcall)
+  {
+    
+  }
+  
+  void marshalArguments(cdrStream&);
+  void unmarshalArguments(cdrStream&);
+
+    
+  
+  static const char* const _user_exns[];
+
+  ::CORBA::String_var arg_0_;
+  const char* arg_0;
+};
+
+void _0RL_cd_bb0929a497ca59d5_70000000::marshalArguments(cdrStream& _n)
+{
+  _n.marshalString(arg_0,0);
+
+}
+
+void _0RL_cd_bb0929a497ca59d5_70000000::unmarshalArguments(cdrStream& _n)
+{
+  arg_0_ = _n.unmarshalString(0);
+  arg_0 = arg_0_.in();
+
+}
+
+const char* const _0RL_cd_bb0929a497ca59d5_70000000::_user_exns[] = {
+  0
+};
+
+// Local call call-back function.
+static void
+_0RL_lcfn_bb0929a497ca59d5_80000000(omniCallDescriptor* cd, omniServant* svnt)
+{
+  _0RL_cd_bb0929a497ca59d5_70000000* tcd = (_0RL_cd_bb0929a497ca59d5_70000000*)cd;
+  Communication::_impl_JavaService* impl = (Communication::_impl_JavaService*) svnt->_ptrToInterface(Communication::JavaService::_PD_repoId);
   impl->ecrireObjet(tcd->arg_0);
 
 
@@ -532,7 +613,7 @@ _0RL_lcfn_bb0929a497ca59d5_60000000(omniCallDescriptor* cd, omniServant* svnt)
 
 void Communication::_objref_JavaService::ecrireObjet(const char* objet)
 {
-  _0RL_cd_bb0929a497ca59d5_50000000 _call_desc(_0RL_lcfn_bb0929a497ca59d5_60000000, "ecrireObjet", 12);
+  _0RL_cd_bb0929a497ca59d5_70000000 _call_desc(_0RL_lcfn_bb0929a497ca59d5_80000000, "ecrireObjet", 12);
   _call_desc.arg_0 = objet;
 
   _invoke(_call_desc);
@@ -572,7 +653,7 @@ Communication::_impl_JavaService::_dispatch(omniCallHandle& _handle)
 
   if (omni::strMatch(op, "messageFromCpp")) {
 
-    _0RL_cd_bb0929a497ca59d5_00000000 _call_desc(_0RL_lcfn_bb0929a497ca59d5_20000000, "messageFromCpp", 15, 1);
+    _0RL_cd_bb0929a497ca59d5_00000000 _call_desc(_0RL_lcfn_bb0929a497ca59d5_40000000, "messageFromCpp", 15, 1);
     
     _handle.upcall(this,_call_desc);
     return 1;
@@ -580,7 +661,7 @@ Communication::_impl_JavaService::_dispatch(omniCallHandle& _handle)
 
   if (omni::strMatch(op, "setCppService")) {
 
-    _0RL_cd_bb0929a497ca59d5_30000000 _call_desc(_0RL_lcfn_bb0929a497ca59d5_40000000, "setCppService", 14, 1);
+    _0RL_cd_bb0929a497ca59d5_50000000 _call_desc(_0RL_lcfn_bb0929a497ca59d5_60000000, "setCppService", 14, 1);
     
     _handle.upcall(this,_call_desc);
     return 1;
@@ -588,7 +669,7 @@ Communication::_impl_JavaService::_dispatch(omniCallHandle& _handle)
 
   if (omni::strMatch(op, "ecrireObjet")) {
 
-    _0RL_cd_bb0929a497ca59d5_50000000 _call_desc(_0RL_lcfn_bb0929a497ca59d5_60000000, "ecrireObjet", 12, 1);
+    _0RL_cd_bb0929a497ca59d5_70000000 _call_desc(_0RL_lcfn_bb0929a497ca59d5_80000000, "ecrireObjet", 12, 1);
     
     _handle.upcall(this,_call_desc);
     return 1;
