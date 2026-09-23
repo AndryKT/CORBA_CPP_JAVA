@@ -31,6 +31,7 @@ JAVA:
 C++:
     omniidl -bcxx -Ccpp/generer Communication.idl
 
+Clients:
     g++ \
 -Icpp/generer \
 -Icpp/service \
@@ -43,6 +44,10 @@ cpp/db/Connection.cpp \
 -lomnithread
 -lmysqlcppconn
 
+./build/ClientCpp -ORBInitRef NameService=corbaloc::localhost:2809/NameService
+
+
+Serveur:
    g++ \
   -Icpp/generer \
   -Icpp/service \
@@ -50,15 +55,12 @@ cpp/db/Connection.cpp \
   cpp/service/*.cpp \
   cpp/db/Connection.cpp \
   cpp/server/service/CppServiceImpl.cpp \
-  cpp/client/ClientCpp.cpp\
+  cpp/server/ServeurCpp.cpp \
   -o build/ServeurCpp \
   -lomniORB4 \
   -lomnithread \
   -lmysqlcppconn
 
-  ./build/ClientCpp -ORBInitRef NameService=corbaloc::localhost:2809/NameService
-
-  Serveur:
 
       ./build/ServeurCpp -ORBInitRef NameService=corbaloc::localhost:2809/NameService
 
