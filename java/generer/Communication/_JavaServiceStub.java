@@ -5,7 +5,7 @@ package Communication;
  * Generated from IDL interface "JavaService".
  *
  * @author JacORB IDL compiler V 3.9
- * @version generated at 23 sept. 2026, 20:12:38
+ * @version generated at 23 sept. 2026, 21:18:43
  */
 
 public class _JavaServiceStub
@@ -190,7 +190,7 @@ _os.write_string( tmpResult5 );
 
 	}
 
-	public void ecrireObjet(java.lang.String objet)
+	public void ecrireVoitureDansFichier(Communication.Voiture[] listeVoiture)
 	{
 		while(true)
 		{
@@ -200,9 +200,8 @@ _os.write_string( tmpResult5 );
 				org.omg.CORBA.portable.OutputStream _os = null;
 				try
 				{
-					_os = _request( "ecrireObjet", true);
-					java.lang.String tmpResult6 = objet;
-_os.write_string( tmpResult6 );
+					_os = _request( "ecrireVoitureDansFichier", true);
+					Communication.ListeVoituresHelper.write(_os,listeVoiture);
 					_is = _invoke(_os);
 					return;
 				}
@@ -241,13 +240,13 @@ _os.write_string( tmpResult6 );
 		}
 		else
 		{
-			org.omg.CORBA.portable.ServantObject _so = _servant_preinvoke( "ecrireObjet", _opsClass );
+			org.omg.CORBA.portable.ServantObject _so = _servant_preinvoke( "ecrireVoitureDansFichier", _opsClass );
 			if( _so == null )
 				continue;
 			JavaServiceOperations _localServant = (JavaServiceOperations)_so.servant;
 			try
 			{
-				_localServant.ecrireObjet(objet);
+				_localServant.ecrireVoitureDansFichier(listeVoiture);
 				if ( _so instanceof org.omg.CORBA.portable.ServantObjectExt) 
 					((org.omg.CORBA.portable.ServantObjectExt)_so).normalCompletion();
 				return;

@@ -1,12 +1,9 @@
 #include <iostream>
 #include "CorbaUtilsClients.hh"
 
-void appelerJavaService(Communication::JavaService_ptr javaService)
+void appelerJavaService(Communication::JavaService_ptr javaService, const Communication::ListeVoitures& listeVoitures)
 {
-    // CORBA::String_var response = javaService->messageFromCpp("Bonjour Java ! Message envoyé depuis C++.");
-    javaService->ecrireObjet("Toyota;Corolla;2022;Noire;85000000");
-
-    // std::cout << "Réponse de Java : " << response << std::endl;
+    javaService->ecrireVoitureDansFichier(listeVoitures);
 }
     
 int main(int argc, char* argv[])
@@ -24,9 +21,31 @@ int main(int argc, char* argv[])
 
         if (!CORBA::is_nil(javaService)) {
             std::cout << "JavaService trouvé avec succès." << std::endl;
+
+            Communication::Voiture voiture1;
+            voiture1.id = 1;
+            voiture1.marque = CORBA::string_dup("Toyota");
+            voiture1.modele = CORBA::string_dup("Corolla");
+            voiture1.annee = 2020;
+            voiture1.couleur = CORBA::string_dup("Rouge");
+            voiture1.prix = 20000.0;
+
+            Communication::Voiture voiture2;
+            voiture2.id = 2;
+            voiture2.marque = CORBA::string_dup("Honda");  
+            voiture2.modele = CORBA::string_dup("Civic");
+            voiture2.annee = 2019;
+            voiture2.couleur = CORBA::string_dup("Noir");
+            voiture2.prix = 18000.0;
+
+            Communication::ListeVoitures listeVoitures;
+            listeVoitures.length(2);
+                    
+            listeVoitures[0] = voiture1;
+            listeVoitures[1] = voiture2;
             
             // 4. Appel de la méthode
-            appelerJavaService(javaService);
+            appelerJavaService(javaService , listeVoitures);
         }
 
         // 5. Destruction de l'ORB

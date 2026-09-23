@@ -5,7 +5,7 @@ package Communication;
  * Generated from IDL interface "JavaService".
  *
  * @author JacORB IDL compiler V 3.9
- * @version generated at 23 sept. 2026, 20:12:38
+ * @version generated at 23 sept. 2026, 21:18:43
  */
 
 public interface JavaServiceOperations
@@ -14,5 +14,5 @@ public interface JavaServiceOperations
 	/* operations  */
 	java.lang.String messageFromCpp(java.lang.String message);
 	void setCppService(Communication.CppService service);
-	void ecrireObjet(java.lang.String objet);
+	void ecrireVoitureDansFichier(Communication.Voiture[] listeVoiture);
 }

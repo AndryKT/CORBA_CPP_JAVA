@@ -38,7 +38,7 @@ C++:
   cpp/service/*.cpp \
   cpp/server/db/Connection.cpp \
   cpp/server/service/CppServiceImpl.cpp \
-  cpp/server/ServeurCpp.cpp \
+  cpp/client/ClientCpp.cpp\
   -o build/ServeurCpp \
   -lomniORB4 \
   -lomnithread \
@@ -47,4 +47,6 @@ C++:
   ./build/ClientCpp -ORBInitRef NameService=corbaloc::localhost:2809/NameService
 
   Serveur:
-    ./build/ServeurCpp -ORBInitRef NameService=corbaloc::localhost:2809/NameService
+
+      ./build/ServeurCpp -ORBInitRef NameService=corbaloc::localhost:2809/NameService
+

@@ -5,7 +5,7 @@ package Communication;
  * Generated from IDL interface "JavaService".
  *
  * @author JacORB IDL compiler V 3.9
- * @version generated at 23 sept. 2026, 20:12:38
+ * @version generated at 23 sept. 2026, 21:18:43
  */
 
 public abstract class JavaServicePOA
@@ -17,7 +17,7 @@ public abstract class JavaServicePOA
 	{
 		m_opsHash.put ( "messageFromCpp", Integer.valueOf(0));
 		m_opsHash.put ( "setCppService", Integer.valueOf(1));
-		m_opsHash.put ( "ecrireObjet", Integer.valueOf(2));
+		m_opsHash.put ( "ecrireVoitureDansFichier", Integer.valueOf(2));
 	}
 	private String[] ids = {"IDL:Communication/JavaService:1.0"};
 	public Communication.JavaService _this()
@@ -47,8 +47,8 @@ public abstract class JavaServicePOA
 			{
 				java.lang.String _arg0=_input.read_string();
 				_out = handler.createReply();
-				java.lang.String tmpResult7 = messageFromCpp(_arg0);
-_out.write_string( tmpResult7 );
+				java.lang.String tmpResult6 = messageFromCpp(_arg0);
+_out.write_string( tmpResult6 );
 				break;
 			}
 			case 1: // setCppService
@@ -58,11 +58,11 @@ _out.write_string( tmpResult7 );
 				setCppService(_arg0);
 				break;
 			}
-			case 2: // ecrireObjet
+			case 2: // ecrireVoitureDansFichier
 			{
-				java.lang.String _arg0=_input.read_string();
+				Communication.Voiture[] _arg0=Communication.ListeVoituresHelper.read(_input);
 				_out = handler.createReply();
-				ecrireObjet(_arg0);
+				ecrireVoitureDansFichier(_arg0);
 				break;
 			}
 		}

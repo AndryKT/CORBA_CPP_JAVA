@@ -558,63 +558,23 @@ void Communication::_objref_JavaService::setCppService(::Communication::CppServi
 
 
 //
-// Code for Communication::JavaService::ecrireObjet
-
-// Proxy call descriptor class. Mangled signature:
-//  void_i_cstring
-class _0RL_cd_bb0929a497ca59d5_70000000
-  : public omniCallDescriptor
-{
-public:
-  inline _0RL_cd_bb0929a497ca59d5_70000000(LocalCallFn lcfn, const char* op_, size_t oplen, _CORBA_Boolean upcall=0)
-    : omniCallDescriptor(lcfn, op_, oplen, 0, _user_exns, 0, upcall)
-  {
-    
-  }
-  
-  void marshalArguments(cdrStream&);
-  void unmarshalArguments(cdrStream&);
-
-    
-  
-  static const char* const _user_exns[];
-
-  ::CORBA::String_var arg_0_;
-  const char* arg_0;
-};
-
-void _0RL_cd_bb0929a497ca59d5_70000000::marshalArguments(cdrStream& _n)
-{
-  _n.marshalString(arg_0,0);
-
-}
-
-void _0RL_cd_bb0929a497ca59d5_70000000::unmarshalArguments(cdrStream& _n)
-{
-  arg_0_ = _n.unmarshalString(0);
-  arg_0 = arg_0_.in();
-
-}
-
-const char* const _0RL_cd_bb0929a497ca59d5_70000000::_user_exns[] = {
-  0
-};
+// Code for Communication::JavaService::ecrireVoitureDansFichier
 
 // Local call call-back function.
 static void
-_0RL_lcfn_bb0929a497ca59d5_80000000(omniCallDescriptor* cd, omniServant* svnt)
+_0RL_lcfn_bb0929a497ca59d5_70000000(omniCallDescriptor* cd, omniServant* svnt)
 {
-  _0RL_cd_bb0929a497ca59d5_70000000* tcd = (_0RL_cd_bb0929a497ca59d5_70000000*)cd;
+  _0RL_cd_bb0929a497ca59d5_20000000* tcd = (_0RL_cd_bb0929a497ca59d5_20000000*)cd;
   Communication::_impl_JavaService* impl = (Communication::_impl_JavaService*) svnt->_ptrToInterface(Communication::JavaService::_PD_repoId);
-  impl->ecrireObjet(tcd->arg_0);
+  impl->ecrireVoitureDansFichier(*tcd->arg_0);
 
 
 }
 
-void Communication::_objref_JavaService::ecrireObjet(const char* objet)
+void Communication::_objref_JavaService::ecrireVoitureDansFichier(const ::Communication::ListeVoitures& listeVoiture)
 {
-  _0RL_cd_bb0929a497ca59d5_70000000 _call_desc(_0RL_lcfn_bb0929a497ca59d5_80000000, "ecrireObjet", 12);
-  _call_desc.arg_0 = objet;
+  _0RL_cd_bb0929a497ca59d5_20000000 _call_desc(_0RL_lcfn_bb0929a497ca59d5_70000000, "ecrireVoitureDansFichier", 25);
+  _call_desc.arg_0 = &(::Communication::ListeVoitures&) listeVoiture;
 
   _invoke(_call_desc);
 
@@ -667,9 +627,9 @@ Communication::_impl_JavaService::_dispatch(omniCallHandle& _handle)
     return 1;
   }
 
-  if (omni::strMatch(op, "ecrireObjet")) {
+  if (omni::strMatch(op, "ecrireVoitureDansFichier")) {
 
-    _0RL_cd_bb0929a497ca59d5_70000000 _call_desc(_0RL_lcfn_bb0929a497ca59d5_80000000, "ecrireObjet", 12, 1);
+    _0RL_cd_bb0929a497ca59d5_20000000 _call_desc(_0RL_lcfn_bb0929a497ca59d5_70000000, "ecrireVoitureDansFichier", 25, 1);
     
     _handle.upcall(this,_call_desc);
     return 1;

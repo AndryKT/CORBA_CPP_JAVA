@@ -381,7 +381,7 @@ _CORBA_MODULE_BEG
     // IDL operations
     char* messageFromCpp(const char* message);
     void setCppService(::Communication::CppService_ptr service);
-    void ecrireObjet(const char* objet);
+    void ecrireVoitureDansFichier(const ::Communication::ListeVoitures& listeVoiture);
 
     // Constructors
     inline _objref_JavaService()  { _PR_setobj(0); }  // nil
@@ -418,7 +418,7 @@ _CORBA_MODULE_BEG
 
     virtual char* messageFromCpp(const char* message) = 0;
     virtual void setCppService(::Communication::CppService_ptr service) = 0;
-    virtual void ecrireObjet(const char* objet) = 0;
+    virtual void ecrireVoitureDansFichier(const ::Communication::ListeVoitures& listeVoiture) = 0;
     
   public:  // Really protected, workaround for xlC
     virtual _CORBA_Boolean _dispatch(omniCallHandle&);

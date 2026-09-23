@@ -20,7 +20,7 @@ module Communication {
     interface JavaService {
         string messageFromCpp(in string message);
         void setCppService(in CppService service);
-        void ecrireObjet(in string objet);
+        void ecrireVoitureDansFichier(in ListeVoitures listeVoiture);
     };
 
 };
