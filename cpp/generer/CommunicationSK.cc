@@ -14,6 +14,24 @@ OMNI_MAYBE_UNUSED static const char* _0RL_library_version = omniORB_4_3;
 
 
 
+void
+Communication::Voiture::operator>>= (cdrStream &_n) const
+{
+  _n.marshalString(nom,0);
+  date >>= _n;
+  prix >>= _n;
+
+}
+
+void
+Communication::Voiture::operator<<= (cdrStream &_n)
+{
+  nom = _n.unmarshalString(0);
+  (::CORBA::Long&)date <<= _n;
+  (::CORBA::Double&)prix <<= _n;
+
+}
+
 Communication::CppService_ptr Communication::CppService_Helper::_nil() {
   return ::Communication::CppService::_nil();
 }

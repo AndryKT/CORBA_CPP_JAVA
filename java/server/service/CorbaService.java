@@ -12,25 +12,7 @@ import org.omg.CosNaming.NamingContextExtHelper;
 
 
 public class CorbaService {
-
-    // Initialisation de l'ORB
-    public static ORB initialiserORB(String[] args) {
-        return ORB.init(args, null);
-    }
-
-    // Initialisation du POA
-    public static POA initialiserPOA(ORB orb) throws Exception {
-
-        // Récupération de la référence du RootPOA responsable de l'ecoute des requetes CORBA
-        org.omg.CORBA.Object obj = orb.resolve_initial_references("RootPOA");
-        POA rootPOA = POAHelper.narrow(obj);
-
-        // Activation du POA Manager
-        rootPOA.the_POAManager().activate();
-
-        return rootPOA;
-    }
-
+    
     // Création du service CORBA
     public static JavaService creerService(POA rootPOA)
             throws Exception {

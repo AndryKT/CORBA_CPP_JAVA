@@ -56,6 +56,26 @@ _CORBA_MODULE Communication
 
 _CORBA_MODULE_BEG
 
+  struct Voiture {
+    typedef _CORBA_ConstrType_Variable_Var<Voiture> _var_type;
+
+    
+    ::CORBA::String_member nom;
+
+    ::CORBA::Long date;
+
+    ::CORBA::Double prix;
+
+  
+
+    void operator>>= (cdrStream &) const;
+    void operator<<= (cdrStream &);
+  };
+
+  typedef Voiture::_var_type Voiture_var;
+
+  typedef _CORBA_ConstrType_Variable_OUT_arg< Voiture,Voiture_var > Voiture_out;
+
 #ifndef __Communication_mCppService__
 #define __Communication_mCppService__
   class CppService;

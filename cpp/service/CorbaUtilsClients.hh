@@ -1,12 +1,12 @@
-#ifndef CORBA_UTILS_HH
-#define CORBA_UTILS_HH
+#ifndef CORBA_UTILS_CLIENTS_HH
+#define CORBA_UTILS_CLIENTS_HH
 
 #include <omniORB4/CORBA.h>
 #include <omniORB4/Naming.hh>
 
 #include "Communication.hh"
 
-namespace CorbaUtils {
+namespace CorbaUtilsClients {
 
     // Initialisation de l'ORB
     CORBA::ORB_var initialiserORB(int argc, char* argv[]);

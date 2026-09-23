@@ -11,20 +11,22 @@ import org.omg.CosNaming.NamingContextExt;
 import org.omg.CosNaming.NamingContextExtHelper;
 
 import server.service.*;
+import corba.CorbaInit;
 
 
 public class ServerJava {
 
     public static void main(String[] args) {
+        CorbaInit corbaInit = new CorbaInit();
         CorbaService corbaService = new CorbaService();
 
         try {
 
             // 1. Initialisation de l'ORB
-            ORB orb = corbaService.initialiserORB(args);
+            ORB orb = corbaInit.initialiserORB(args);
 
             // 2. Récupération et activation du RootPOA
-            POA rootPOA = corbaService.initialiserPOA(orb);
+            POA rootPOA = corbaInit.initialiserPOA(orb);
 
             // 3. Création du service CORBA
             JavaService javaService = corbaService.creerService(rootPOA);

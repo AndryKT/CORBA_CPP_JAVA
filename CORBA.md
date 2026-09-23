@@ -19,9 +19,13 @@ JAVA:
         -d java/generer \
         Communication.idl
 
-    javac -cp "$(cat classpath.txt)" -d build/java java/generer/Communication/*.java java/server/service/*.java
-    javac -cp "$(cat classpath.txt):build/java" -d build/java java/server/ServerJava.java
+    javac -cp "$(cat classpath.txt)" -d build/java $(find java -name "*.java")
+
+    Serveur:
     java -cp "$(cat classpath.txt):build/java" server.ServerJava -ORBInitRef NameService=corbaloc::localhost:2809/NameService
+
+    Clients:
+    java -cp "$(cat classpath.txt):build/java" client.Client -ORBInitRef NameService=corbaloc::localhost:2809/NameService
 
 
 C++:
@@ -31,7 +35,7 @@ C++:
   -Icpp/generer \
   -Icpp/service \
   cpp/generer/CommunicationSK.cc \
-  cpp/service/CorbaUtils.cpp \
+  cpp/service/*.cpp \
   cpp/server/db/Connection.cpp \
   cpp/server/service/CppServiceImpl.cpp \
   cpp/server/ServeurCpp.cpp \
@@ -39,3 +43,8 @@ C++:
   -lomniORB4 \
   -lomnithread \
   -lmysqlcppconn
+
+  ./build/ClientCpp -ORBInitRef NameService=corbaloc::localhost:2809/NameService
+
+  Serveur:
+    ./build/ServeurCpp -ORBInitRef NameService=corbaloc::localhost:2809/NameService

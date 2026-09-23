@@ -1,5 +1,5 @@
 #include <iostream>
-#include "CorbaUtils.hh"
+#include "CorbaUtilsClients.hh"
 
 void appelerJavaService(Communication::JavaService_ptr javaService)
 {
@@ -14,13 +14,13 @@ int main(int argc, char* argv[])
     try
     {
         // 1. Initialisation de l'ORB via utilitaire
-        CORBA::ORB_var orb = CorbaUtils::initialiserORB(argc, argv);
+        CORBA::ORB_var orb = CorbaUtilsClients::initialiserORB(argc, argv);
 
         // 2. Récupération du Naming Service
-        CosNaming::NamingContext_var namingContext = CorbaUtils::recupererNamingService(orb);
+        CosNaming::NamingContext_var namingContext = CorbaUtilsClients::recupererNamingService(orb);
 
         // 3. Recherche du service Java
-        Communication::JavaService_var javaService = CorbaUtils::chercherJavaService(namingContext);
+        Communication::JavaService_var javaService = CorbaUtilsClients::chercherJavaService(namingContext);
 
         if (!CORBA::is_nil(javaService)) {
             std::cout << "JavaService trouvé avec succès." << std::endl;

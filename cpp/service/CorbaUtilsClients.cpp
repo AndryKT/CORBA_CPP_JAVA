@@ -1,7 +1,7 @@
-#include "CorbaUtils.hh"
+#include "CorbaUtilsClients.hh"
 #include <iostream>
 
-namespace CorbaUtils {
+namespace CorbaUtilsClients {
 
     CORBA::ORB_var initialiserORB(int argc, char* argv[])
     {
