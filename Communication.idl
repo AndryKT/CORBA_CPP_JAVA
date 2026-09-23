@@ -1,4 +1,9 @@
 module Communication {
+    struct Voiture {
+        string nom;
+        long date;
+        double prix;
+    }; 
 
     interface CppService {
         string messageFromJava(in string message);
