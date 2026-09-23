@@ -31,12 +31,24 @@ JAVA:
 C++:
     omniidl -bcxx -Ccpp/generer Communication.idl
 
+    g++ \
+-Icpp/generer \
+-Icpp/service \
+cpp/generer/CommunicationSK.cc \
+cpp/service/CorbaUtilsClients.cpp \
+cpp/client/ClientCpp.cpp \
+cpp/db/Connection.cpp \
+-o build/ClientCpp \
+-lomniORB4 \
+-lomnithread
+-lmysqlcppconn
+
    g++ \
   -Icpp/generer \
   -Icpp/service \
   cpp/generer/CommunicationSK.cc \
   cpp/service/*.cpp \
-  cpp/server/db/Connection.cpp \
+  cpp/db/Connection.cpp \
   cpp/server/service/CppServiceImpl.cpp \
   cpp/client/ClientCpp.cpp\
   -o build/ServeurCpp \

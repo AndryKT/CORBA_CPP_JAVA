@@ -1,7 +1,8 @@
 #include <iostream>
 
 #include "Communication.hh"
-#include "../db/Connection.hh"
+#include "../../db/Connection.hh"
+#include <cppconn/prepared_statement.h>
 
 class CppServiceImpl :
     public POA_Communication::CppService
@@ -24,7 +25,7 @@ public:
 
     void insererListeVoiture(const Communication::ListeVoitures& listeVoitures) override
     {
-        std::unique_ptr<sql::Connection> con = connecterMySQL();
+        std::unique_ptr<sql::Connection> con = Connection::connecterMySQL();
         if (!con) {
             std::cerr << "[Erreur DB] Connexion à la base de données inexistante." << std::endl;
             return ;

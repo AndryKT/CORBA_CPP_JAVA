@@ -1,2 +1,14 @@
-Toyota;Corolla;2020;Rouge;20000.0
-Honda;Civic;2019;Noir;18000.0
+Peugeot;208;2021;Bleu;15500.0
+Renault;Clio V;2022;Rouge;16800.0
+Volkswagen;Golf 8;2020;Gris;22400.0
+Toyota;Yaris Hybrid;2023;Blanc;20500.0
+BMW;SÃ©rie 3;2019;Noir;28900.0
+CitroÃ«n;C3;2021;Gris;13900.0
+Audi;A3 Sportback;2022;Noir;31200.0
+Ford;Fiesta;2018;Bleu;11500.0
+Mercedes-Benz;Classe A;2021;Argent;29500.0
+Tesla;Model 3;2023;Blanc;39990.0
+Toyota;Corolla;2022;Noir;8.5E7
+Toyota;Corolla;2022;Noir;8.5E7
+BMW;Serie 3;2023;Blanc;1.5E8
+Peugeot;208;2021;Rouge;7.0E7
