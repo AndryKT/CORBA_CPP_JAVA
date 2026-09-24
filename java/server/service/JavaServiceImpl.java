@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.lang.reflect.Field;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.*;
 
 public class JavaServiceImpl extends JavaServicePOA {
 
@@ -99,6 +100,36 @@ public class JavaServiceImpl extends JavaServicePOA {
             System.err.println(
                 "Erreur lors de l'écriture : " + e.getMessage()
             );
+        }
+    }
+
+    @Override
+    public Voiture[] lireVoituresDepuisFichier() {
+        String chemin = "/home/andry/Documents/S5/MrTahina/ArchitectureLogicielle/CORBA/GITHUB/CORBA_CPP_JAVA/java/server/db/voiture.txt";
+        try {
+            List<String> lignes = Files.readAllLines(Path.of(chemin));
+            Voiture[] listeVoitures = new Voiture[lignes.size()];
+
+            for (int i = 0; i < lignes.size(); i++) {
+                String[] attributs = lignes.get(i).split(";");
+                Voiture voiture = new Voiture();
+                voiture.marque = attributs[0];
+                voiture.modele = attributs[1];
+                voiture.annee = Integer.parseInt(attributs[2]);
+                voiture.couleur = attributs[3];
+                voiture.prix = Double.parseDouble(attributs[4]);
+                listeVoitures[i] = voiture;
+            }
+
+            System.out.println("Liste de voitures lue depuis le fichier.");
+
+            return listeVoitures;
+
+        } catch (IOException e) {
+            System.err.println(
+                "Erreur lors de la lecture : " + e.getMessage()
+            );
+            return new Voiture[0]; // Retourne un tableau vide en cas d'erreur
         }
     }
 }

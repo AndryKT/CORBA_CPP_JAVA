@@ -21,6 +21,7 @@ module Communication {
         string messageFromCpp(in string message);
         void setCppService(in CppService service);
         void ecrireVoitureDansFichier(in ListeVoitures listeVoiture);
+        ListeVoitures lireVoituresDepuisFichier();
     };
 
 };

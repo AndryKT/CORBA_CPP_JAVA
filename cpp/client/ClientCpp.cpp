@@ -20,6 +20,16 @@ void appelerJavaService(
 
 
 
+Communication::ListeVoitures*
+getAllVoituresFromJavaService(
+    Communication::JavaService_ptr javaService
+)
+{
+    return javaService->lireVoituresDepuisFichier();
+}
+
+
+
 int main(int argc, char* argv[])
 {
     try

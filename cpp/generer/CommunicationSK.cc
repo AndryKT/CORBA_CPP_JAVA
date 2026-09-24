@@ -582,6 +582,71 @@ void Communication::_objref_JavaService::ecrireVoitureDansFichier(const ::Commun
 
 }
 
+
+//
+// Code for Communication::JavaService::lireVoituresDepuisFichier
+
+// Proxy call descriptor class. Mangled signature:
+//  _cCommunication_mListeVoitures
+class _0RL_cd_bb0929a497ca59d5_80000000
+  : public omniCallDescriptor
+{
+public:
+  inline _0RL_cd_bb0929a497ca59d5_80000000(LocalCallFn lcfn, const char* op_, size_t oplen, _CORBA_Boolean upcall=0)
+    : omniCallDescriptor(lcfn, op_, oplen, 0, _user_exns, 0, upcall)
+  {
+    
+  }
+  
+  
+  void unmarshalReturnedValues(cdrStream&);
+  void marshalReturnedValues(cdrStream&);
+  
+  
+  static const char* const _user_exns[];
+
+  Communication::ListeVoitures_var result;
+};
+
+void _0RL_cd_bb0929a497ca59d5_80000000::marshalReturnedValues(cdrStream& _n)
+{
+  (const Communication::ListeVoitures&) result >>= _n;
+
+}
+
+void _0RL_cd_bb0929a497ca59d5_80000000::unmarshalReturnedValues(cdrStream& _n)
+{
+  result = new Communication::ListeVoitures;
+  (Communication::ListeVoitures&)result <<= _n;
+
+}
+
+const char* const _0RL_cd_bb0929a497ca59d5_80000000::_user_exns[] = {
+  0
+};
+
+// Local call call-back function.
+static void
+_0RL_lcfn_bb0929a497ca59d5_90000000(omniCallDescriptor* cd, omniServant* svnt)
+{
+  _0RL_cd_bb0929a497ca59d5_80000000* tcd = (_0RL_cd_bb0929a497ca59d5_80000000*)cd;
+  Communication::_impl_JavaService* impl = (Communication::_impl_JavaService*) svnt->_ptrToInterface(Communication::JavaService::_PD_repoId);
+  tcd->result = impl->lireVoituresDepuisFichier();
+
+
+}
+
+Communication::ListeVoitures* Communication::_objref_JavaService::lireVoituresDepuisFichier()
+{
+  _0RL_cd_bb0929a497ca59d5_80000000 _call_desc(_0RL_lcfn_bb0929a497ca59d5_90000000, "lireVoituresDepuisFichier", 26);
+
+
+  _invoke(_call_desc);
+  return _call_desc.result._retn();
+
+
+}
+
 Communication::_pof_JavaService::~_pof_JavaService() {}
 
 
@@ -630,6 +695,14 @@ Communication::_impl_JavaService::_dispatch(omniCallHandle& _handle)
   if (omni::strMatch(op, "ecrireVoitureDansFichier")) {
 
     _0RL_cd_bb0929a497ca59d5_20000000 _call_desc(_0RL_lcfn_bb0929a497ca59d5_70000000, "ecrireVoitureDansFichier", 25, 1);
+    
+    _handle.upcall(this,_call_desc);
+    return 1;
+  }
+
+  if (omni::strMatch(op, "lireVoituresDepuisFichier")) {
+
+    _0RL_cd_bb0929a497ca59d5_80000000 _call_desc(_0RL_lcfn_bb0929a497ca59d5_90000000, "lireVoituresDepuisFichier", 26, 1);
     
     _handle.upcall(this,_call_desc);
     return 1;
