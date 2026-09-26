@@ -11,18 +11,20 @@ module Communication {
 
     struct Etudiant{
         long id;
-
-    }
+        string nom;
+        string prenom;
+        string identifiant;
+    };
 
     struct Note {
         string identifiant;
-        double note;
-    }
+        double valeurNote;
+    };
 
     struct NoteEtudiant {
-        Etudiant etudiant;
-        double note;
-    }
+        Etudiant infoEtudiants;
+        double noty;
+    };
 
     // Définition de la séquence (tableau dynamique) de voitures
     typedef sequence<Voiture> ListeVoitures;
@@ -33,7 +35,7 @@ module Communication {
     interface CppService {
         string messageFromJava(in string message);
         void insererListeVoiture(in ListeVoitures listeVoiture);
-        void afficherTout(in ListeNotes notes, in string ordre);
+        void afficherInformations(in ListeNotes notes, in string ordre);
     };
 
     interface JavaService {
