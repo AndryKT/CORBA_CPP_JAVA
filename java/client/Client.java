@@ -10,7 +10,7 @@ import org.omg.CosNaming.NamingContextExt;
 import org.omg.CosNaming.NamingContextExtHelper;
 
 import corba.CorbaInit;
-import service.client.GestionNotesClient;
+import client.service.GestionNotesClient;
 
 public class Client {
 

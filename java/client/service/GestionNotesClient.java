@@ -1,4 +1,4 @@
-package service.client;
+package client.service;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
