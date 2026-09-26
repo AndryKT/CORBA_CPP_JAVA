@@ -9,12 +9,31 @@ module Communication {
         double prix;
     };
 
+    struct Etudiant{
+        long id;
+
+    }
+
+    struct Note {
+        string identifiant;
+        double note;
+    }
+
+    struct NoteEtudiant {
+        Etudiant etudiant;
+        double note;
+    }
+
     // Définition de la séquence (tableau dynamique) de voitures
     typedef sequence<Voiture> ListeVoitures;
+
+    typedef sequence<Etudiant> Listetudiants;
+    typedef sequence<Note> ListeNotes;
 
     interface CppService {
         string messageFromJava(in string message);
         void insererListeVoiture(in ListeVoitures listeVoiture);
+        void afficherTout(in ListeNotes notes, in string ordre);
     };
 
     interface JavaService {

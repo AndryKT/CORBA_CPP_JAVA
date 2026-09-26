@@ -27,3 +27,23 @@ INSERT INTO voiture (marque, modele, annee, couleur, prix) VALUES
 
 ALTER TABLE voiture
 MODIFY prix DECIMAL(15,2) NOT NULL;
+
+
+CREATE TABLE IF NOT EXISTS etudiant (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(50) NOT NULL,
+    prenom VARCHAR(50) NOT NULL,
+    identifiant VARCHAR(20) NOT NULL UNIQUE
+);
+
+INSERT INTO etudiant (nom, prenom, identifiant) VALUES
+('Rakoto', 'Andry', 'ETU00001'),
+('Rajaonarivelo', 'Lalao', 'ETU00002'),
+('Rasoa', 'Hery', 'ETU00003'),
+('Rakotomalala', 'Faly', 'ETU00004'),
+('Rabe', 'Miora', 'ETU00005'),
+('Rasolo', 'Tiana', 'ETU00016'),
+('Rakotomamonjy', 'Haja', 'ETU00007'),
+('Rasoanaivo', 'Mamy', 'ETU00008'),
+('Rakotondrasoa', 'Lanto', 'ETU00009'),
+('Raharimalala', 'Noro', 'ETU000010');
