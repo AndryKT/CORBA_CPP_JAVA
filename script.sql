@@ -1,4 +1,6 @@
-CREATE DATABAE IF NOT EXISTS voiture_ORBA_cpp;
+DROP DATABASE IF EXISTS voiture_ORBA_cpp;
+
+CREATE DATABAE voiture_ORBA_cpp;
 
 USE voiture_ORBA_cpp;
 

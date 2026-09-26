@@ -35,16 +35,13 @@ int main(int argc, char* argv[])
     try
     {
         // 1. Initialisation de l'ORB
-        CORBA::ORB_var orb =
-            CorbaUtilsClients::initialiserORB(argc, argv);
+        CORBA::ORB_var orb = CorbaUtilsClients::initialiserORB(argc, argv);
 
         // 2. Récupération du Naming Service
-        CosNaming::NamingContext_var namingContext =
-            CorbaUtilsClients::recupererNamingService(orb);
+        CosNaming::NamingContext_var namingContext = CorbaUtilsClients::recupererNamingService(orb);
 
         // 3. Recherche du service Java
-        Communication::JavaService_var javaService =
-            CorbaUtilsClients::chercherJavaService(namingContext);
+        Communication::JavaService_var javaService = CorbaUtilsClients::chercherJavaService(namingContext);
 
         if (!CORBA::is_nil(javaService))
         {
@@ -53,8 +50,7 @@ int main(int argc, char* argv[])
                 << std::endl;
 
             // 4. Récupération des voitures depuis MySQL
-            Communication::ListeVoitures listeVoitures =
-                Connection::recupererListeVoitures();
+            Communication::ListeVoitures listeVoitures = Connection::recupererListeVoitures();
 
             std::cout
                 << "Nombre de voitures récupérées : "

@@ -71,9 +71,7 @@ public class CorbaInit {
     }
 
     public static CppService chercherCppService(NamingContext namingContext) {
-
         try {
-
             NameComponent[] name= new NameComponent[1];
 
             name[0]
