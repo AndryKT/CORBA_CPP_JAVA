@@ -10,6 +10,7 @@ import org.omg.CosNaming.NamingContextExt;
 import org.omg.CosNaming.NamingContextExtHelper;
 
 import corba.CorbaInit;
+import service.client.GestionNotesClient;
 
 public class Client {
 
@@ -34,49 +35,10 @@ public class Client {
                     "CppService trouvé."
             );
 
-            // Appel de la fonction C++
-            // String response = cppService.messageFromJava("Bonjour C++, message envoyé depuis Java !");
-            Voiture voiture1
-                    = new Voiture(
-                            0,
-                            "Toyota",
-                            "Corolla",
-                            2022,
-                            "Noir",
-                            85000000.0
-                    );
+        String cheminFichier = "/home/andry/Documents/S5/MrTahina/ArchitectureLogicielle/CORBA/GITHUB/CORBA_CPP_JAVA/java/db/bdd.txt";
+        String ordreTri = "DESC";
 
-            Voiture voiture2
-                    = new Voiture(
-                            0,
-                            "BMW",
-                            "Serie 3",
-                            2023,
-                            "Blanc",
-                            150000000.0
-                    );
-
-            Voiture voiture3
-                    = new Voiture(
-                            0,
-                            "Peugeot",
-                            "208",
-                            2021,
-                            "Rouge",
-                            70000000.0
-                    );
-
-            // ==========================================
-            // 5. Création de la liste CORBA
-            // ==========================================
-            Voiture[] listeVoitures
-                    = new Voiture[3];
-
-            listeVoitures[0] = voiture1;
-            listeVoitures[1] = voiture2;
-            listeVoitures[2] = voiture3;
-
-            cppService.insererListeVoiture(listeVoitures);
+        GestionNotesClient.lireEtEnvoyerNotes(cheminFichier, cppService, ordreTri);
 
             // System.out.println("Réponse du C++ : " + response);
 

@@ -6,7 +6,7 @@ import org.omg.PortableServer.POA;
  * Generated from IDL interface "JavaService".
  *
  * @author JacORB IDL compiler V 3.9
- * @version generated at 23 sept. 2026, 21:18:43
+ * @version generated at 26 sept. 2026, 13:59:12
  */
 
 public class JavaServicePOATie
@@ -65,6 +65,11 @@ _delegate.setCppService(service);
 	public void ecrireVoitureDansFichier(Communication.Voiture[] listeVoiture)
 	{
 _delegate.ecrireVoitureDansFichier(listeVoiture);
+	}
+
+	public Communication.Voiture[] lireVoituresDepuisFichier()
+	{
+		return _delegate.lireVoituresDepuisFichier();
 	}
 
 }
