@@ -6,7 +6,7 @@ import org.omg.PortableServer.POA;
  * Generated from IDL interface "CppService".
  *
  * @author JacORB IDL compiler V 3.9
- * @version generated at 26 sept. 2026, 13:59:12
+ * @version generated at 27 sept. 2026, 18:22:09
  */
 
 public class CppServicePOATie
@@ -65,6 +65,11 @@ _delegate.insererListeVoiture(listeVoiture);
 	public void afficherInformations(Communication.Note[] notes, java.lang.String ordre)
 	{
 _delegate.afficherInformations(notes,ordre);
+	}
+
+	public Communication.InformationEtudiant[] InformationsEtudiantNote(Communication.Note[] liste, java.lang.String ordre)
+	{
+		return _delegate.InformationsEtudiantNote(liste,ordre);
 	}
 
 }
