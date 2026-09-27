@@ -8,6 +8,7 @@ import java.util.List;
 
 import Communication.Note;
 import Communication.CppService;
+import Communication.InformationEtudiant;
 
 public class GestionNotesClient {
 
@@ -62,6 +63,17 @@ public class GestionNotesClient {
             System.out.println("Envoi de " + tableauNotes.length + " notes au service C++...");
             cppService.afficherInformations(tableauNotes, ordre);
             System.out.println("Envoi terminé avec succès.");
+
+            InformationEtudiant[] informations = cppService.InformationsEtudiantNote(tableauNotes, ordre);
+            for (InformationEtudiant info : informations) {
+                System.out.println(
+                        "ID : " + info.identifiant
+                        + " | Nom : " + info.nom
+                        + " | Prénom : " + info.prenom
+                        + " | Note : " + info.note
+                );
+            }
+
         } else {
             System.err.println("[Erreur] Le service C++ n'est pas initialisé.");
         }

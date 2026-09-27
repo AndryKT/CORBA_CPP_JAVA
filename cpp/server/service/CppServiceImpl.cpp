@@ -211,4 +211,61 @@ public:
                       << " | Note : " << item.note << std::endl;
         }
     }
+
+    Communication::ListeInformations *InformationsEtudiantNote(
+        const Communication::ListeNotes &liste,
+        const char *ordre) override
+    {
+        std::string modeOrdre(ordre ? ordre : "");
+
+        std::vector<NoteEtudiantLocal> listeTrie =
+            construireListe(liste);
+
+        if (modeOrdre == "ASC")
+        {
+            std::sort(
+                listeTrie.begin(),
+                listeTrie.end(),
+                [](const NoteEtudiantLocal &a,
+                   const NoteEtudiantLocal &b)
+                {
+                    return a.note < b.note;
+                });
+        }
+        else if (modeOrdre == "DESC")
+        {
+            std::sort(
+                listeTrie.begin(),
+                listeTrie.end(),
+                [](const NoteEtudiantLocal &a,
+                   const NoteEtudiantLocal &b)
+                {
+                    return a.note > b.note;
+                });
+        }
+
+        auto *resultat = new Communication::ListeInformations();
+
+        resultat->length(listeTrie.size());
+
+        for (std::size_t i = 0; i < listeTrie.size(); i++)
+        {
+            (*resultat)[i].identifiant =
+                CORBA::string_dup(
+                    listeTrie[i].etudiant.identifiant.c_str());
+
+            (*resultat)[i].nom =
+                CORBA::string_dup(
+                    listeTrie[i].etudiant.nom.c_str());
+
+            (*resultat)[i].prenom =
+                CORBA::string_dup(
+                    listeTrie[i].etudiant.prenom.c_str());
+
+            (*resultat)[i].note =
+                listeTrie[i].note;
+        }
+
+        return resultat;
+    }
 };

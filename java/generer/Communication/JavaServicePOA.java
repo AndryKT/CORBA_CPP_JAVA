@@ -5,7 +5,7 @@ package Communication;
  * Generated from IDL interface "JavaService".
  *
  * @author JacORB IDL compiler V 3.9
- * @version generated at 26 sept. 2026, 13:59:12
+ * @version generated at 27 sept. 2026, 18:22:09
  */
 
 public abstract class JavaServicePOA
@@ -48,8 +48,8 @@ public abstract class JavaServicePOA
 			{
 				java.lang.String _arg0=_input.read_string();
 				_out = handler.createReply();
-				java.lang.String tmpResult11 = messageFromCpp(_arg0);
-_out.write_string( tmpResult11 );
+				java.lang.String tmpResult15 = messageFromCpp(_arg0);
+_out.write_string( tmpResult15 );
 				break;
 			}
 			case 1: // setCppService
