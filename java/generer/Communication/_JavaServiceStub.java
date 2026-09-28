@@ -5,7 +5,7 @@ package Communication;
  * Generated from IDL interface "JavaService".
  *
  * @author JacORB IDL compiler V 3.9
- * @version generated at 27 sept. 2026, 18:22:09
+ * @version generated at 28 sept. 2026, 10:17:28
  */
 
 public class _JavaServiceStub
@@ -32,8 +32,8 @@ public class _JavaServiceStub
 				try
 				{
 					_os = _request( "messageFromCpp", true);
-					java.lang.String tmpResult14 = message;
-_os.write_string( tmpResult14 );
+					java.lang.String tmpResult17 = message;
+_os.write_string( tmpResult17 );
 					_is = _invoke(_os);
 					java.lang.String _result = _is.read_string();
 					return _result;

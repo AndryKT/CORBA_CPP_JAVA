@@ -5,7 +5,7 @@ package Communication;
  * Generated from IDL interface "CppService".
  *
  * @author JacORB IDL compiler V 3.9
- * @version generated at 27 sept. 2026, 18:22:09
+ * @version generated at 28 sept. 2026, 10:17:28
  */
 
 public abstract class CppServicePOA
@@ -15,10 +15,11 @@ public abstract class CppServicePOA
 	static private final java.util.HashMap<String,Integer> m_opsHash = new java.util.HashMap<String,Integer>();
 	static
 	{
-		m_opsHash.put ( "messageFromJava", Integer.valueOf(0));
-		m_opsHash.put ( "insererListeVoiture", Integer.valueOf(1));
-		m_opsHash.put ( "afficherInformations", Integer.valueOf(2));
-		m_opsHash.put ( "InformationsEtudiantNote", Integer.valueOf(3));
+		m_opsHash.put ( "recupererInformations", Integer.valueOf(0));
+		m_opsHash.put ( "messageFromJava", Integer.valueOf(1));
+		m_opsHash.put ( "insererListeVoiture", Integer.valueOf(2));
+		m_opsHash.put ( "afficherInformations", Integer.valueOf(3));
+		m_opsHash.put ( "InformationsEtudiantNote", Integer.valueOf(4));
 	}
 	private String[] ids = {"IDL:Communication/CppService:1.0"};
 	public Communication.CppService _this()
@@ -44,22 +45,29 @@ public abstract class CppServicePOA
 			throw new org.omg.CORBA.BAD_OPERATION(method + " not found");
 		switch ( opsIndex.intValue() )
 		{
-			case 0: // messageFromJava
+			case 0: // recupererInformations
+			{
+				Communication.Inscription[] _arg0=Communication.ListeInscriptionsHelper.read(_input);
+				_out = handler.createReply();
+				Communication.ListeInformationsMatieresHelper.write(_out,recupererInformations(_arg0));
+				break;
+			}
+			case 1: // messageFromJava
 			{
 				java.lang.String _arg0=_input.read_string();
 				_out = handler.createReply();
-				java.lang.String tmpResult13 = messageFromJava(_arg0);
-_out.write_string( tmpResult13 );
+				java.lang.String tmpResult16 = messageFromJava(_arg0);
+_out.write_string( tmpResult16 );
 				break;
 			}
-			case 1: // insererListeVoiture
+			case 2: // insererListeVoiture
 			{
 				Communication.Voiture[] _arg0=Communication.ListeVoituresHelper.read(_input);
 				_out = handler.createReply();
 				insererListeVoiture(_arg0);
 				break;
 			}
-			case 2: // afficherInformations
+			case 3: // afficherInformations
 			{
 				Communication.Note[] _arg0=Communication.ListeNotesHelper.read(_input);
 				java.lang.String _arg1=_input.read_string();
@@ -67,7 +75,7 @@ _out.write_string( tmpResult13 );
 				afficherInformations(_arg0,_arg1);
 				break;
 			}
-			case 3: // InformationsEtudiantNote
+			case 4: // InformationsEtudiantNote
 			{
 				Communication.Note[] _arg0=Communication.ListeNotesHelper.read(_input);
 				java.lang.String _arg1=_input.read_string();
