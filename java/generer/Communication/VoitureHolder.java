@@ -4,7 +4,7 @@ package Communication;
  * Generated from IDL struct "Voiture".
  *
  * @author JacORB IDL compiler V 3.9
- * @version generated at 28 sept. 2026, 10:17:28
+ * @version generated at 29 sept. 2026, 18:10:15
  */
 
 public final class VoitureHolder
