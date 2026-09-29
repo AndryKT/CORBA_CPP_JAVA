@@ -33,6 +33,12 @@ private:
         double note;
     };
 
+    struct InformationEtudiantMatieresLocal
+    {
+        EtudiantLocal etudiant;
+        std::vector<std::string> cours;
+    };
+
 public:
     char *messageFromJava(const char *message) override
     {
@@ -267,5 +273,110 @@ public:
         }
 
         return resultat;
+    }
+
+    std::vector<std::string> chercherCours(
+        const Communication::ListeInscriptions &inscriptions,
+        const std::string &identifiant)
+    {
+        std::vector<std::string> cours;
+
+        for (CORBA::ULong i = 0;
+             i < inscriptions.length();
+             i++)
+        {
+            if (identifiant ==
+                std::string(inscriptions[i].identifiant.in()))
+            {
+                cours.push_back(
+                    inscriptions[i].cours.in());
+            }
+        }
+
+        return cours;
+    }
+
+    std::vector<InformationEtudiantMatieresLocal> construireListeCours(
+        const Communication::ListeInscriptions &inscriptions)
+    {
+        std::vector<InformationEtudiantMatieresLocal> resultat;
+
+        auto lignes = getAllByNameTable("etudiant");
+
+        for (const auto &ligne : lignes)
+        {
+            InformationEtudiantMatieresLocal information;
+
+            information.etudiant.id =
+                std::stoi(ligne.at("id"));
+
+            information.etudiant.nom =
+                ligne.at("nom");
+
+            information.etudiant.prenom =
+                ligne.at("prenom");
+
+            information.etudiant.identifiant =
+                ligne.at("identifiant");
+
+            information.cours =
+                chercherCours(
+                    inscriptions,
+                    information.etudiant.identifiant);
+
+            resultat.push_back(information);
+        }
+
+        return resultat;
+    }
+
+    Communication::ListeInformationsMatieres *
+    recupererInformations(
+        const Communication::ListeInscriptions &inscriptions) override
+    {
+        std::vector<InformationEtudiantMatieresLocal> resultat =
+            construireListeCours(inscriptions);
+
+        Communication::ListeInformationsMatieres *
+            resultatCorba =
+                new Communication::ListeInformationsMatieres();
+
+        resultatCorba->length(resultat.size());
+
+        for (CORBA::ULong i = 0;
+             i < resultat.size();
+             i++)
+        {
+
+            (*resultatCorba)[i].infoEtudiant.id =
+                resultat[i].etudiant.id;
+
+            (*resultatCorba)[i].infoEtudiant.nom =
+                CORBA::string_dup(
+                    resultat[i].etudiant.nom.c_str());
+
+            (*resultatCorba)[i].infoEtudiant.prenom =
+                CORBA::string_dup(
+                    resultat[i].etudiant.prenom.c_str());
+
+            (*resultatCorba)[i].infoEtudiant.identifiant =
+                CORBA::string_dup(
+                    resultat[i].etudiant.identifiant.c_str());
+
+
+            (*resultatCorba)[i].cours.length(
+                resultat[i].cours.size());
+
+            for (CORBA::ULong j = 0;
+                 j < resultat[i].cours.size();
+                 j++)
+            {
+                (*resultatCorba)[i].cours[j] =
+                    CORBA::string_dup(
+                        resultat[i].cours[j].c_str());
+            }
+        }
+
+        return resultatCorba;
     }
 };

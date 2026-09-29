@@ -4,7 +4,7 @@ package Communication;
  * Generated from IDL struct "Note".
  *
  * @author JacORB IDL compiler V 3.9
- * @version generated at 27 sept. 2026, 18:22:09
+ * @version generated at 28 sept. 2026, 10:17:28
  */
 
 public final class Note

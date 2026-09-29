@@ -6,7 +6,7 @@ import org.omg.PortableServer.POA;
  * Generated from IDL interface "JavaService".
  *
  * @author JacORB IDL compiler V 3.9
- * @version generated at 27 sept. 2026, 18:22:09
+ * @version generated at 28 sept. 2026, 10:17:28
  */
 
 public class JavaServicePOATie

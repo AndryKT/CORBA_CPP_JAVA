@@ -162,6 +162,155 @@ _CORBA_MODULE_BEG
 
   typedef _CORBA_ConstrType_Variable_OUT_arg< InformationEtudiant,InformationEtudiant_var > InformationEtudiant_out;
 
+  struct InformationEtudiantMatieres {
+    typedef _CORBA_ConstrType_Variable_Var<InformationEtudiantMatieres> _var_type;
+
+    
+    Etudiant infoEtudiant;
+
+    typedef _CORBA_Unbounded_Sequence_String _cours_seq;
+    _cours_seq cours;
+
+  
+
+    void operator>>= (cdrStream &) const;
+    void operator<<= (cdrStream &);
+  };
+
+  typedef InformationEtudiantMatieres::_var_type InformationEtudiantMatieres_var;
+
+  typedef _CORBA_ConstrType_Variable_OUT_arg< InformationEtudiantMatieres,InformationEtudiantMatieres_var > InformationEtudiantMatieres_out;
+
+  struct Inscription {
+    typedef _CORBA_ConstrType_Variable_Var<Inscription> _var_type;
+
+    
+    ::CORBA::String_member identifiant;
+
+    ::CORBA::String_member cours;
+
+  
+
+    void operator>>= (cdrStream &) const;
+    void operator<<= (cdrStream &);
+  };
+
+  typedef Inscription::_var_type Inscription_var;
+
+  typedef _CORBA_ConstrType_Variable_OUT_arg< Inscription,Inscription_var > Inscription_out;
+
+  class ListeInscriptions_var;
+
+  class ListeInscriptions : public _CORBA_Unbounded_Sequence< Inscription >  {
+  public:
+    typedef ListeInscriptions_var _var_type;
+    inline ListeInscriptions() {}
+    inline ListeInscriptions(const ListeInscriptions& _s)
+      : _CORBA_Unbounded_Sequence< Inscription > (_s) {}
+
+    inline ListeInscriptions(_CORBA_ULong _max)
+      : _CORBA_Unbounded_Sequence< Inscription > (_max) {}
+    inline ListeInscriptions(_CORBA_ULong _max, _CORBA_ULong _len, Inscription* _val, _CORBA_Boolean _rel=0)
+      : _CORBA_Unbounded_Sequence< Inscription > (_max, _len, _val, _rel) {}
+
+  
+
+    inline ListeInscriptions& operator = (const ListeInscriptions& _s) {
+      _CORBA_Unbounded_Sequence< Inscription > ::operator=(_s);
+      return *this;
+    }
+  };
+
+  class ListeInscriptions_out;
+
+  class ListeInscriptions_var {
+  public:
+    inline ListeInscriptions_var() : _pd_seq(0) {}
+    inline ListeInscriptions_var(ListeInscriptions* _s) : _pd_seq(_s) {}
+    inline ListeInscriptions_var(const ListeInscriptions_var& _s) {
+      if (_s._pd_seq)  _pd_seq = new ListeInscriptions(*_s._pd_seq);
+      else             _pd_seq = 0;
+    }
+    inline ~ListeInscriptions_var() { if (_pd_seq)  delete _pd_seq; }
+      
+    inline ListeInscriptions_var& operator = (ListeInscriptions* _s) {
+      if (_pd_seq)  delete _pd_seq;
+      _pd_seq = _s;
+      return *this;
+    }
+    inline ListeInscriptions_var& operator = (const ListeInscriptions_var& _s) {
+      if (&_s != this) {
+        if (_s._pd_seq) {
+          if (!_pd_seq)  _pd_seq = new ListeInscriptions;
+          *_pd_seq = *_s._pd_seq;
+        }
+        else if (_pd_seq) {
+          delete _pd_seq;
+          _pd_seq = 0;
+        }
+      }
+      return *this;
+    }
+    inline Inscription& operator [] (_CORBA_ULong _s) {
+      return (*_pd_seq)[_s];
+    }
+
+  
+
+    inline ListeInscriptions* operator -> () { return _pd_seq; }
+    inline const ListeInscriptions* operator -> () const { return _pd_seq; }
+#if defined(__GNUG__)
+    inline operator ListeInscriptions& () const { return *_pd_seq; }
+#else
+    inline operator const ListeInscriptions& () const { return *_pd_seq; }
+    inline operator ListeInscriptions& () { return *_pd_seq; }
+#endif
+      
+    inline const ListeInscriptions& in() const { return *_pd_seq; }
+    inline ListeInscriptions&       inout()    { return *_pd_seq; }
+    inline ListeInscriptions*&      out() {
+      if (_pd_seq) { delete _pd_seq; _pd_seq = 0; }
+      return _pd_seq;
+    }
+    inline ListeInscriptions* _retn() { ListeInscriptions* tmp = _pd_seq; _pd_seq = 0; return tmp; }
+      
+    friend class ListeInscriptions_out;
+    
+  private:
+    ListeInscriptions* _pd_seq;
+  };
+
+  class ListeInscriptions_out {
+  public:
+    inline ListeInscriptions_out(ListeInscriptions*& _s) : _data(_s) { _data = 0; }
+    inline ListeInscriptions_out(ListeInscriptions_var& _s)
+      : _data(_s._pd_seq) { _s = (ListeInscriptions*) 0; }
+    inline ListeInscriptions_out(const ListeInscriptions_out& _s) : _data(_s._data) {}
+    inline ListeInscriptions_out& operator = (const ListeInscriptions_out& _s) {
+      _data = _s._data;
+      return *this;
+    }
+    inline ListeInscriptions_out& operator = (ListeInscriptions* _s) {
+      _data = _s;
+      return *this;
+    }
+    inline operator ListeInscriptions*&()  { return _data; }
+    inline ListeInscriptions*& ptr()       { return _data; }
+    inline ListeInscriptions* operator->() { return _data; }
+
+    inline Inscription& operator [] (_CORBA_ULong _i) {
+      return (*_data)[_i];
+    }
+
+  
+
+    ListeInscriptions*& _data;
+
+  private:
+    ListeInscriptions_out();
+    ListeInscriptions_out& operator=(const ListeInscriptions_var&);
+  };
+
   class ListeVoitures_var;
 
   class ListeVoitures : public _CORBA_Unbounded_Sequence< Voiture >  {
@@ -610,6 +759,118 @@ _CORBA_MODULE_BEG
     ListeInformations_out& operator=(const ListeInformations_var&);
   };
 
+  class ListeInformationsMatieres_var;
+
+  class ListeInformationsMatieres : public _CORBA_Unbounded_Sequence< InformationEtudiantMatieres >  {
+  public:
+    typedef ListeInformationsMatieres_var _var_type;
+    inline ListeInformationsMatieres() {}
+    inline ListeInformationsMatieres(const ListeInformationsMatieres& _s)
+      : _CORBA_Unbounded_Sequence< InformationEtudiantMatieres > (_s) {}
+
+    inline ListeInformationsMatieres(_CORBA_ULong _max)
+      : _CORBA_Unbounded_Sequence< InformationEtudiantMatieres > (_max) {}
+    inline ListeInformationsMatieres(_CORBA_ULong _max, _CORBA_ULong _len, InformationEtudiantMatieres* _val, _CORBA_Boolean _rel=0)
+      : _CORBA_Unbounded_Sequence< InformationEtudiantMatieres > (_max, _len, _val, _rel) {}
+
+  
+
+    inline ListeInformationsMatieres& operator = (const ListeInformationsMatieres& _s) {
+      _CORBA_Unbounded_Sequence< InformationEtudiantMatieres > ::operator=(_s);
+      return *this;
+    }
+  };
+
+  class ListeInformationsMatieres_out;
+
+  class ListeInformationsMatieres_var {
+  public:
+    inline ListeInformationsMatieres_var() : _pd_seq(0) {}
+    inline ListeInformationsMatieres_var(ListeInformationsMatieres* _s) : _pd_seq(_s) {}
+    inline ListeInformationsMatieres_var(const ListeInformationsMatieres_var& _s) {
+      if (_s._pd_seq)  _pd_seq = new ListeInformationsMatieres(*_s._pd_seq);
+      else             _pd_seq = 0;
+    }
+    inline ~ListeInformationsMatieres_var() { if (_pd_seq)  delete _pd_seq; }
+      
+    inline ListeInformationsMatieres_var& operator = (ListeInformationsMatieres* _s) {
+      if (_pd_seq)  delete _pd_seq;
+      _pd_seq = _s;
+      return *this;
+    }
+    inline ListeInformationsMatieres_var& operator = (const ListeInformationsMatieres_var& _s) {
+      if (&_s != this) {
+        if (_s._pd_seq) {
+          if (!_pd_seq)  _pd_seq = new ListeInformationsMatieres;
+          *_pd_seq = *_s._pd_seq;
+        }
+        else if (_pd_seq) {
+          delete _pd_seq;
+          _pd_seq = 0;
+        }
+      }
+      return *this;
+    }
+    inline InformationEtudiantMatieres& operator [] (_CORBA_ULong _s) {
+      return (*_pd_seq)[_s];
+    }
+
+  
+
+    inline ListeInformationsMatieres* operator -> () { return _pd_seq; }
+    inline const ListeInformationsMatieres* operator -> () const { return _pd_seq; }
+#if defined(__GNUG__)
+    inline operator ListeInformationsMatieres& () const { return *_pd_seq; }
+#else
+    inline operator const ListeInformationsMatieres& () const { return *_pd_seq; }
+    inline operator ListeInformationsMatieres& () { return *_pd_seq; }
+#endif
+      
+    inline const ListeInformationsMatieres& in() const { return *_pd_seq; }
+    inline ListeInformationsMatieres&       inout()    { return *_pd_seq; }
+    inline ListeInformationsMatieres*&      out() {
+      if (_pd_seq) { delete _pd_seq; _pd_seq = 0; }
+      return _pd_seq;
+    }
+    inline ListeInformationsMatieres* _retn() { ListeInformationsMatieres* tmp = _pd_seq; _pd_seq = 0; return tmp; }
+      
+    friend class ListeInformationsMatieres_out;
+    
+  private:
+    ListeInformationsMatieres* _pd_seq;
+  };
+
+  class ListeInformationsMatieres_out {
+  public:
+    inline ListeInformationsMatieres_out(ListeInformationsMatieres*& _s) : _data(_s) { _data = 0; }
+    inline ListeInformationsMatieres_out(ListeInformationsMatieres_var& _s)
+      : _data(_s._pd_seq) { _s = (ListeInformationsMatieres*) 0; }
+    inline ListeInformationsMatieres_out(const ListeInformationsMatieres_out& _s) : _data(_s._data) {}
+    inline ListeInformationsMatieres_out& operator = (const ListeInformationsMatieres_out& _s) {
+      _data = _s._data;
+      return *this;
+    }
+    inline ListeInformationsMatieres_out& operator = (ListeInformationsMatieres* _s) {
+      _data = _s;
+      return *this;
+    }
+    inline operator ListeInformationsMatieres*&()  { return _data; }
+    inline ListeInformationsMatieres*& ptr()       { return _data; }
+    inline ListeInformationsMatieres* operator->() { return _data; }
+
+    inline InformationEtudiantMatieres& operator [] (_CORBA_ULong _i) {
+      return (*_data)[_i];
+    }
+
+  
+
+    ListeInformationsMatieres*& _data;
+
+  private:
+    ListeInformationsMatieres_out();
+    ListeInformationsMatieres_out& operator=(const ListeInformationsMatieres_var&);
+  };
+
 #ifndef __Communication_mCppService__
 #define __Communication_mCppService__
   class CppService;
@@ -682,6 +943,7 @@ _CORBA_MODULE_BEG
     void insererListeVoiture(const ::Communication::ListeVoitures& listeVoiture);
     void afficherInformations(const ::Communication::ListeNotes& notes, const char* ordre);
     ListeInformations* InformationsEtudiantNote(const ::Communication::ListeNotes& liste, const char* ordre);
+    ListeInformationsMatieres* recupererInformations(const ::Communication::ListeInscriptions& inscriptions);
 
     // Constructors
     inline _objref_CppService()  { _PR_setobj(0); }  // nil
@@ -720,6 +982,7 @@ _CORBA_MODULE_BEG
     virtual void insererListeVoiture(const ::Communication::ListeVoitures& listeVoiture) = 0;
     virtual void afficherInformations(const ::Communication::ListeNotes& notes, const char* ordre) = 0;
     virtual ListeInformations* InformationsEtudiantNote(const ::Communication::ListeNotes& liste, const char* ordre) = 0;
+    virtual ListeInformationsMatieres* recupererInformations(const ::Communication::ListeInscriptions& inscriptions) = 0;
     
   public:  // Really protected, workaround for xlC
     virtual _CORBA_Boolean _dispatch(omniCallHandle&);

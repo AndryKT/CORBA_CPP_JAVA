@@ -3,6 +3,7 @@ package client;
 import Communication.CppService;
 import Communication.CppServiceHelper;
 import Communication.Voiture;
+import Communication.Inscription;
 // import Communication.ListeVoitures;
 
 import org.omg.CORBA.ORB;
@@ -39,6 +40,9 @@ public class Client {
         String ordreTri = "DESC";
 
         GestionNotesClient.lireEtEnvoyerNotes(cheminFichier, cppService, ordreTri);
+
+        String cheminFichierMat = "/home/andry/Documents/S5/MrTahina/ArchitectureLogicielle/CORBA/GITHUB/CORBA_CPP_JAVA/java/db/matiere.txt";
+        GestionNotesClient.lireEtEnvoyerCours(cheminFichierMat, cppService);
 
             // System.out.println("Réponse du C++ : " + response);
 

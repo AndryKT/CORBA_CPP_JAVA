@@ -4,7 +4,7 @@ package Communication;
  * Generated from IDL alias "ListeVoitures".
  *
  * @author JacORB IDL compiler V 3.9
- * @version generated at 27 sept. 2026, 18:22:09
+ * @version generated at 28 sept. 2026, 10:17:28
  */
 
 public abstract class ListeVoituresHelper
@@ -48,19 +48,19 @@ public abstract class ListeVoituresHelper
 	public static Communication.Voiture[] read (final org.omg.CORBA.portable.InputStream _in)
 	{
 		Communication.Voiture[] _result;
-		int _l_result0 = _in.read_long();
+		int _l_result2 = _in.read_long();
 		try
 		{
 			 int x = _in.available();
-			 if ( x > 0 && _l_result0 > x )
+			 if ( x > 0 && _l_result2 > x )
 				{
-					throw new org.omg.CORBA.MARSHAL("Sequence length too large. Only " + x + " available and trying to assign " + _l_result0);
+					throw new org.omg.CORBA.MARSHAL("Sequence length too large. Only " + x + " available and trying to assign " + _l_result2);
 				}
 		}
 		catch (java.io.IOException e)
 		{
 		}
-		_result = new Communication.Voiture[_l_result0];
+		_result = new Communication.Voiture[_l_result2];
 		for (int i=0;i<_result.length;i++)
 		{
 			_result[i]=Communication.VoitureHelper.read(_in);

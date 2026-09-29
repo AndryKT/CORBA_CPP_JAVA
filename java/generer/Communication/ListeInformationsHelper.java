@@ -4,7 +4,7 @@ package Communication;
  * Generated from IDL alias "ListeInformations".
  *
  * @author JacORB IDL compiler V 3.9
- * @version generated at 27 sept. 2026, 18:22:09
+ * @version generated at 28 sept. 2026, 10:17:28
  */
 
 public abstract class ListeInformationsHelper
@@ -48,19 +48,19 @@ public abstract class ListeInformationsHelper
 	public static Communication.InformationEtudiant[] read (final org.omg.CORBA.portable.InputStream _in)
 	{
 		Communication.InformationEtudiant[] _result;
-		int _l_result3 = _in.read_long();
+		int _l_result5 = _in.read_long();
 		try
 		{
 			 int x = _in.available();
-			 if ( x > 0 && _l_result3 > x )
+			 if ( x > 0 && _l_result5 > x )
 				{
-					throw new org.omg.CORBA.MARSHAL("Sequence length too large. Only " + x + " available and trying to assign " + _l_result3);
+					throw new org.omg.CORBA.MARSHAL("Sequence length too large. Only " + x + " available and trying to assign " + _l_result5);
 				}
 		}
 		catch (java.io.IOException e)
 		{
 		}
-		_result = new Communication.InformationEtudiant[_l_result3];
+		_result = new Communication.InformationEtudiant[_l_result5];
 		for (int i=0;i<_result.length;i++)
 		{
 			_result[i]=Communication.InformationEtudiantHelper.read(_in);
