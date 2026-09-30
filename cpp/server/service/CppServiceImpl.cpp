@@ -126,11 +126,11 @@ public:
         return lignes;
     }
 
-    double chercherNote(const Communication::ListeNotes &notes, const std::string &identifiant)
+    double chercherNote(const Communication::ListeNotes &notes, const std::string &nom)
     {
         for (CORBA::ULong i = 0; i < notes.length(); ++i)
         {
-            if (std::string(notes[i].identifiant.in()) == identifiant)
+            if (std::string(notes[i].identifiant.in()) == nom)
             {
                 return notes[i].valeurNote;
             }
@@ -171,7 +171,7 @@ public:
 
         for (const auto &etudiant : etudiants)
         {
-            double note = chercherNote(notes, etudiant.identifiant);
+            double note = chercherNote(notes, etudiant.nom);
             if (note != -1.0)
             {
                 resultat.push_back({etudiant, note});

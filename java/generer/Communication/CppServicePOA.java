@@ -5,7 +5,7 @@ package Communication;
  * Generated from IDL interface "CppService".
  *
  * @author JacORB IDL compiler V 3.9
- * @version generated at 29 sept. 2026, 18:10:15
+ * @version generated at 30 sept. 2026, 21:22:35
  */
 
 public abstract class CppServicePOA

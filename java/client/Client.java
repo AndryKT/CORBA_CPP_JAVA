@@ -12,6 +12,8 @@ import org.omg.CosNaming.NamingContextExtHelper;
 
 import corba.CorbaInit;
 import client.service.GestionNotesClient;
+import client.ui.MainSwing;
+import Communication.InformationEtudiant;
 
 public class Client {
 
@@ -37,9 +39,12 @@ public class Client {
             );
 
         String cheminFichier = "/home/andry/Documents/S5/MrTahina/ArchitectureLogicielle/CORBA/GITHUB/CORBA_CPP_JAVA/java/db/bdd.txt";
-        String ordreTri = "DESC";
+        String ordreTri = "ASC";
 
-        GestionNotesClient.lireEtEnvoyerNotes(cheminFichier, cppService, ordreTri);
+        InformationEtudiant[] informations = GestionNotesClient.lireEtEnvoyerNotes(
+            cheminFichier, cppService, ordreTri);
+
+        MainSwing.afficher(informations);
 
         String cheminFichierMat = "/home/andry/Documents/S5/MrTahina/ArchitectureLogicielle/CORBA/GITHUB/CORBA_CPP_JAVA/java/db/matiere.txt";
         GestionNotesClient.lireEtEnvoyerCours(cheminFichierMat, cppService);
