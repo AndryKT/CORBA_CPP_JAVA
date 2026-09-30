@@ -6,7 +6,7 @@ import org.omg.PortableServer.POA;
  * Generated from IDL interface "CppService".
  *
  * @author JacORB IDL compiler V 3.9
- * @version generated at 30 sept. 2026, 21:22:35
+ * @version generated at 30 sept. 2026, 21:52:13
  */
 
 public class CppServicePOATie

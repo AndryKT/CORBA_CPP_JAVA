@@ -10,15 +10,14 @@ import javax.swing.table.DefaultTableModel;
 
 public class MainFrame {
     public MainFrame(InformationEtudiant[] informations) {
-        String[] colonnes = {"Nom", "Prénom", "Identifiant", "Note"};
+        String[] colonnes = {"Rang", "nom", "Note"};
         Object[][] lignes = new Object[informations.length][colonnes.length];
 
         for (int i = 0; i < informations.length; i++) {
             InformationEtudiant information = informations[i];
-            lignes[i][0] = information.nom;
-            lignes[i][1] = information.prenom;
-            lignes[i][2] = information.identifiant;
-            lignes[i][3] = information.note;
+            lignes[i][0] = i + 1;
+            lignes[i][1] = information.nom;
+            lignes[i][2] = information.note;
         }
 
         DefaultTableModel modele = new DefaultTableModel(lignes, colonnes) {
