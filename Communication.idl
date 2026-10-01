@@ -27,6 +27,7 @@ module Communication {
     };
 
     struct InformationEtudiant {
+        long rang;
         string identifiant;
         string nom;
         string prenom;
