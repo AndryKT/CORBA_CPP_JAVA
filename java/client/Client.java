@@ -47,7 +47,7 @@ public class Client {
         MainSwing.afficher(informations);
 
         String cheminFichierMat = "/home/andry/Documents/S5/MrTahina/ArchitectureLogicielle/CORBA/GITHUB/CORBA_CPP_JAVA/java/db/matiere.txt";
-        GestionNotesClient.lireEtEnvoyerCours(cheminFichierMat, cppService);
+        // GestionNotesClient.lireEtEnvoyerCours(cheminFichierMat, cppService);
 
             // System.out.println("Réponse du C++ : " + response);
 
