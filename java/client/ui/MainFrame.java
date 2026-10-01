@@ -14,7 +14,7 @@ public class MainFrame {
         Object[][] lignes = new Object[informations.length][colonnes.length];
         for (int i = 0; i < informations.length; i++) {
             InformationEtudiant information = informations[i];
-            lignes[i][0] = i + 1;
+            lignes[i][0] = information.rang;
             lignes[i][1] = information.nom;
             lignes[i][2] = information.note;
         }

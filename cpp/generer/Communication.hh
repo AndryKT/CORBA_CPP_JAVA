@@ -144,6 +144,8 @@ _CORBA_MODULE_BEG
     typedef _CORBA_ConstrType_Variable_Var<InformationEtudiant> _var_type;
 
     
+    ::CORBA::Long rang;
+
     ::CORBA::String_member identifiant;
 
     ::CORBA::String_member nom;

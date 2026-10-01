@@ -270,6 +270,9 @@ public:
 
             (*resultat)[i].note =
                 listeTrie[i].note;
+
+            (*resultat)[i].rang =
+                static_cast<CORBA::Long>(i + 1);
         }
 
         return resultat;

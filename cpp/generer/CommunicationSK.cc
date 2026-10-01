@@ -93,6 +93,7 @@ Communication::NoteEtudiant::operator<<= (cdrStream &_n)
 void
 Communication::InformationEtudiant::operator>>= (cdrStream &_n) const
 {
+  rang >>= _n;
   _n.marshalString(identifiant,0);
   _n.marshalString(nom,0);
   _n.marshalString(prenom,0);
@@ -103,6 +104,7 @@ Communication::InformationEtudiant::operator>>= (cdrStream &_n) const
 void
 Communication::InformationEtudiant::operator<<= (cdrStream &_n)
 {
+  (::CORBA::Long&)rang <<= _n;
   identifiant = _n.unmarshalString(0);
   nom = _n.unmarshalString(0);
   prenom = _n.unmarshalString(0);

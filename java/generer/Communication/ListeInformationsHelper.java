@@ -4,7 +4,7 @@ package Communication;
  * Generated from IDL alias "ListeInformations".
  *
  * @author JacORB IDL compiler V 3.9
- * @version generated at 1 oct. 2026, 08:36:51
+ * @version generated at 1 oct. 2026, 08:57:53
  */
 
 public abstract class ListeInformationsHelper
@@ -34,7 +34,7 @@ public abstract class ListeInformationsHelper
 			{
 				if (_type == null)
 				{
-					_type = org.omg.CORBA.ORB.init().create_alias_tc(Communication.ListeInformationsHelper.id(), "ListeInformations",org.omg.CORBA.ORB.init().create_sequence_tc(0, org.omg.CORBA.ORB.init().create_struct_tc(Communication.InformationEtudiantHelper.id(),"InformationEtudiant",new org.omg.CORBA.StructMember[]{new org.omg.CORBA.StructMember("identifiant", org.omg.CORBA.ORB.init().create_string_tc(0), null),new org.omg.CORBA.StructMember("nom", org.omg.CORBA.ORB.init().create_string_tc(0), null),new org.omg.CORBA.StructMember("prenom", org.omg.CORBA.ORB.init().create_string_tc(0), null),new org.omg.CORBA.StructMember("note", org.omg.CORBA.ORB.init().get_primitive_tc(org.omg.CORBA.TCKind.from_int(7)), null)})));
+					_type = org.omg.CORBA.ORB.init().create_alias_tc(Communication.ListeInformationsHelper.id(), "ListeInformations",org.omg.CORBA.ORB.init().create_sequence_tc(0, org.omg.CORBA.ORB.init().create_struct_tc(Communication.InformationEtudiantHelper.id(),"InformationEtudiant",new org.omg.CORBA.StructMember[]{new org.omg.CORBA.StructMember("rang", org.omg.CORBA.ORB.init().get_primitive_tc(org.omg.CORBA.TCKind.from_int(3)), null),new org.omg.CORBA.StructMember("identifiant", org.omg.CORBA.ORB.init().create_string_tc(0), null),new org.omg.CORBA.StructMember("nom", org.omg.CORBA.ORB.init().create_string_tc(0), null),new org.omg.CORBA.StructMember("prenom", org.omg.CORBA.ORB.init().create_string_tc(0), null),new org.omg.CORBA.StructMember("note", org.omg.CORBA.ORB.init().get_primitive_tc(org.omg.CORBA.TCKind.from_int(7)), null)})));
 				}
 			}
 		}

@@ -39,7 +39,7 @@ public class Client {
             );
 
         String cheminFichier = "/home/andry/Documents/S5/MrTahina/ArchitectureLogicielle/CORBA/GITHUB/CORBA_CPP_JAVA/java/db/bdd.txt";
-        String ordreTri = "ASC";
+        String ordreTri = "DESC"; // "ASC" pour ordre croissant, "DESC" pour ordre décroissant
 
         InformationEtudiant[] informations = GestionNotesClient.lireEtEnvoyerNotes(
             cheminFichier, cppService, ordreTri);
